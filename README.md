@@ -8,10 +8,10 @@
 |---|---|---|
 | `qq-memory-offline-v12.zip` | 4.7 GB | **完整离线包**（AstrBot + Ollama + 模型 + 插件）。太大，不传 GitHub，见下方「大文件」 |
 | `qwen7b-kit.zip` | 4.7 GB | 7B 模型离线安装包（U 盘用）。太大，不传 GitHub |
-| `qq-memory-kit.zip` | 2.8 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
-| `qq-update-all.zip` | 203 KB | 全量更新补丁：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件 |
+| `qq-memory-kit.zip` | 4.9 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
+| `qq-update-all.zip` | 208 KB | 全量更新补丁：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件 |
 | `agent-plugins-kit.zip` | 45 KB | DSH 插件 + WorkBuddy 插件 |
-| `qq-memory-update-patch.zip` | 168 KB | 只更新 QQ 记忆插件（最小补丁） |
+| `qq-memory-update-patch.zip` | 172 KB | 只更新 QQ 记忆插件（最小补丁） |
 | `7zip-kit.zip` | 1.6 MB | 7-Zip 安装器（解压 4.7GB 包用） |
 | `qq-memory-autostart.zip` | 6 KB | 开机自启补丁 |
 
