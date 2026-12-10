@@ -9,19 +9,38 @@
 | `qq-memory-offline-v12.zip` | 4.7 GB | **完整离线包**（AstrBot + Ollama + 模型 + 插件）。太大，不传 GitHub，见下方「大文件」 |
 | `qwen7b-kit.zip` | 4.7 GB | 7B 模型离线安装包（U 盘用）。太大，不传 GitHub |
 | `qq-memory-kit.zip` | 4.9 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
-| `qq-update-all.zip` | 254 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件 + 千问办公插件。兼容性好，旧版本可直接打，失败可回滚 |
+| `qq-update-all.zip` | 258 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件 + 千问办公插件。兼容性好，旧版本可直接打，失败可回滚 |
 | `agent-plugins-kit.zip` | 45 KB | DSH 插件 + WorkBuddy 插件 |
-| `qq-memory-update-patch.zip` | 218 KB | 最小补丁（核心文件 + 千问插件，不含 DSH 插件） |
+| `qq-memory-update-patch.zip` | 223 KB | 最小补丁（核心文件 + 千问插件，不含 DSH 插件） |
 | `7zip-kit.zip` | 1.6 MB | 7-Zip 安装器（解压 4.7GB 包用） |
 | `qq-memory-autostart.zip` | 6 KB | 开机自启补丁 |
 
 仓库里另有 `qwenwork-plugin/` 目录，是千问办公插件的源码，可单独安装或改。
 
-## 最新补丁（2026-12-10 22:42）
+## 最新补丁（2026-12-10 22:57）
 
 `qq-update-all.zip` / `qq-memory-update-patch.zip` 均已更新。
 
-### 本次新增：千问办公也接上记忆库了
+### 本次：去掉所有写死的本机路径
+
+之前有几个文件写死了「我这台机器」的路径，换台机器就找不到东西，而且往往静默失灵、不报错。现在**彻底清零**——三个相关文件里找不到任何 `C:\Users\某人`、绝对盘符路径、本机实例 UUID 或用户哈希。
+
+**受影响的功能**：
+
+| 功能 | 原来的问题 |
+|---|---|
+| 历史对话同步 | 写死了 Codex / Claude / AstrBot / WorkBuddy / DSH / 千问的本机路径，含 AstrBot 实例 UUID 和千问用户哈希 |
+| 暂停 / 恢复记忆服务 | 写死了记忆库目录和某个 Python 解释器，别人机器上直接失效 |
+
+**现在的做法**：环境变量优先 → 通用安装位置 → 带随机值的目录用通配 → 非默认盘用盘符扫描。都找不到就跳过该项，不报错、不中断其他部分。Python 解释器用 AstrBot 自己正在跑的那个。
+
+本机实测：9 个数据源全部命中，7 个同步源全部 `ok`，导出文件正常更新。**去掉硬编码后本机功能一点没少，但换台机器也能用了。**
+
+数据放在特别位置时，加环境变量即可，不用改代码：`CODEX_HOME` / `CODEX_FREE_HOME` / `CLAUDE_CONFIG_DIR` / `ASTRBOT_HOME` / `ASTRBOT_LIVINGMEMORY_DB` / `WORKBUDDY_HOME` / `DSH_HOME` / `AI_SHARED_DIR` / `UNIFIED_MEMORY_DIR` / `OLLAMA_EXE`
+
+**改动文件**：`history_sync.py`、`memory_pause.py`、`main.py`
+
+### 上一版：千问办公也接上记忆库了
 
 以前千问办公和记忆库是两套，它看不到长期记忆，也不共享上下文。现在包内自带插件，装上后：
 

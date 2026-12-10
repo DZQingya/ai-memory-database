@@ -65,6 +65,15 @@ def _clip(value, limit):
     return value if len(value) <= limit else value[: limit - 1] + "…"
 
 
+def _repeat_mark(item):
+    """重复次数标记。同一件事被反复强调时让模型看见「×N」，便于优先遵守。"""
+    try:
+        count = int(item.get("repeat_count") or 1)
+    except Exception:
+        return ""
+    return " ×%d" % count if count > 1 else ""
+
+
 def build_session_brief(cwd):
     """开场简报：长期记忆 + 待办 + 其他 Agent 最近动作。"""
     data = _get("/v1/context", {"agent": AGENT, "project": cwd})
@@ -75,7 +84,7 @@ def build_session_brief(cwd):
         lines.append("【长期记忆】")
         for item in memories[:8]:
             kind = item.get("kind") or "note"
-            lines.append(f"- [{kind}] {_clip(item.get('text'), 160)}")
+            lines.append(f"- [{kind}{_repeat_mark(item)}] {_clip(item.get('text'), 160)}")
 
     tasks = data.get("open_tasks") or []
     if tasks:
@@ -108,7 +117,8 @@ def build_prompt_context(prompt, cwd):
         return ""
     lines = ["【相关记忆（按当前问题检索）】"]
     for item in results[:5]:
-        lines.append(f"- {_clip(item.get('text'), 180)}")
+        kind = item.get("kind") or "note"
+        lines.append(f"- [{kind}{_repeat_mark(item)}] {_clip(item.get('text'), 180)}")
     return _trim("\n".join(lines))
 
 
