@@ -53,9 +53,21 @@ D:\DeepSeekWork\
 ├── astrbot-plugin-qq-memory\ QQ 记忆插件源码
 ├── dsh-memory\               DSH 插件
 ├── workbuddy-memory-native\  WorkBuddy 插件
-└── releases-repo\            本仓库
+└── ai-memory-database\       本仓库
 ```
 
 ## 授权
 
 个人使用。
+
+## 仓库维护（给维护者看）
+
+本仓库使用 **SHA-256** 对象格式（GitHub 新建仓库的默认值）。在任何机器上本地推送前，本地仓库必须也是 SHA-256：
+
+```bash
+git init --object-format=sha256
+```
+
+否则 push 会直接失败，报 `the receiving end does not support this repository's hash algorithm`。
+
+仅下载 zip 的朋友不受影响，不需要 clone。
