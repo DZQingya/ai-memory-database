@@ -1,0 +1,23 @@
+{
+  "name": "unified-memory",
+  "displayName": "统一记忆库",
+  "displayNameEn": "Unified Memory",
+  "version": "1.0.0",
+  "description": "接入本机统一记忆库（http://127.0.0.1:8765）。会话开始时自动注入长期记忆与待办，每次提问自动检索相关记忆；同时提供 memory_search / memory_remember 等 16 个记忆工具，与 Codex、Claude Code、DeepSeek Harness 共用同一份记忆。",
+  "descriptionEn": "Connects to the local Unified Memory service (http://127.0.0.1:8765). Automatically injects long-term memories and open tasks at session start, retrieves relevant memories on every prompt, and exposes 16 memory tools shared with Codex, Claude Code and DeepSeek Harness.",
+  "author": {
+    "name": "lead"
+  },
+  "keywords": [
+    "memory",
+    "记忆",
+    "长期记忆",
+    "上下文",
+    "unified-memory",
+    "knowledge"
+  ],
+  "hooks": "./.qoder-plugin/qoder-hooks.json",
+  "skills": [
+    "./skills/memory"
+  ]
+}

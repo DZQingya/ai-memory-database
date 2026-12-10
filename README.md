@@ -9,17 +9,42 @@
 | `qq-memory-offline-v12.zip` | 4.7 GB | **完整离线包**（AstrBot + Ollama + 模型 + 插件）。太大，不传 GitHub，见下方「大文件」 |
 | `qwen7b-kit.zip` | 4.7 GB | 7B 模型离线安装包（U 盘用）。太大，不传 GitHub |
 | `qq-memory-kit.zip` | 4.9 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
-| `qq-update-all.zip` | 241 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件。兼容性好，旧版本可直接打，失败可回滚 |
+| `qq-update-all.zip` | 254 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件 + 千问办公插件。兼容性好，旧版本可直接打，失败可回滚 |
 | `agent-plugins-kit.zip` | 45 KB | DSH 插件 + WorkBuddy 插件 |
-| `qq-memory-update-patch.zip` | 200 KB | 最小补丁（只含核心文件，不含 DSH 插件） |
+| `qq-memory-update-patch.zip` | 218 KB | 最小补丁（核心文件 + 千问插件，不含 DSH 插件） |
 | `7zip-kit.zip` | 1.6 MB | 7-Zip 安装器（解压 4.7GB 包用） |
 | `qq-memory-autostart.zip` | 6 KB | 开机自启补丁 |
 
-## 最新补丁（2026-12-10 22:33）
+仓库里另有 `qwenwork-plugin/` 目录，是千问办公插件的源码，可单独安装或改。
+
+## 最新补丁（2026-12-10 22:42）
 
 `qq-update-all.zip` / `qq-memory-update-patch.zip` 均已更新。
 
-### 本次新增：重复内容自动提权
+### 本次新增：千问办公也接上记忆库了
+
+以前千问办公和记忆库是两套，它看不到长期记忆，也不共享上下文。现在包内自带插件，装上后：
+
+- 开会话自动注入长期记忆、未完成待办、其他 AI 最近动态
+- 每次提问前按问题检索相关记忆
+- 可直接调用 16 个记忆工具（搜索 / 写入 / 查历史对话等）
+
+和 Codex、Claude Code、DSH、QQ 机器人共用同一份记忆。
+
+**安装是全自动的**：`一键更新.bat` 会自己找 Python（跳过应用商店占位版）、找 `mcp_server.py`、找千问办公的每个身份目录。没装千问办公的机器会跳过，不报错。
+
+单独安装或排查：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File qwenwork-plugin\install.ps1
+powershell -ExecutionPolicy Bypass -File qwenwork-plugin\install.ps1 -DryRun
+```
+
+装完重启千问办公，新开对话问「你还记得我之前说过什么吗」。想确认 hook 是否触发，看 `%TEMP%\qwenwork-memory-hook.log`。
+
+两个坑写在 `qwenwork-plugin/README.md` 里：插件目录按身份隔离（不是普通的 plugins 目录）；强杀千问办公后会残留 `session-alive.marker` 导致起不来。
+
+### 上一版：重复内容自动提权
 
 同一个事实反复记录时，以前只是去重保留一条，说十遍和说一遍没区别。现在累加「重复次数」并按次数提高排序权重：
 
