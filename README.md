@@ -9,15 +9,39 @@
 | `qq-memory-offline-v12.zip` | 4.7 GB | **完整离线包**（AstrBot + Ollama + 模型 + 插件）。太大，不传 GitHub，见下方「大文件」 |
 | `qwen7b-kit.zip` | 4.7 GB | 7B 模型离线安装包（U 盘用）。太大，不传 GitHub |
 | `qq-memory-kit.zip` | 4.9 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
-| `qq-update-all.zip` | 235 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件。兼容性好，旧版本可直接打，失败可回滚 |
+| `qq-update-all.zip` | 238 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件。兼容性好，旧版本可直接打，失败可回滚 |
 | `agent-plugins-kit.zip` | 45 KB | DSH 插件 + WorkBuddy 插件 |
-| `qq-memory-update-patch.zip` | 172 KB | 只更新 QQ 记忆插件（最小补丁） |
+| `qq-memory-update-patch.zip` | 198 KB | 最小补丁（只含核心文件，不含 DSH 插件） |
 | `7zip-kit.zip` | 1.6 MB | 7-Zip 安装器（解压 4.7GB 包用） |
 | `qq-memory-autostart.zip` | 6 KB | 开机自启补丁 |
 
-## 最新补丁（2026-12-10 21:35）
+## 最新补丁（2026-12-10 22:06）
 
-`qq-update-all.zip` 已更新，本次重点是**兼容性**：
+`qq-update-all.zip` / `qq-memory-update-patch.zip` 均已更新，本次修的是**记忆库静默失效**故障。
+
+### 故障：记忆能写但搜不到
+
+Ollama 进程在跑，但模型目录是空的，`bge-m3` 不存在，`/api/embeddings` 返回 404。
+记忆库写记忆时生成向量失败，异常被吞掉，照样返回"成功"，只把向量存 NULL。
+结果是**语义检索静默退化为关键词匹配**，而 `/health` 依然报 `ok: true`。
+
+### 修复
+
+- **`/health` 增加真实探活**：新增 `embedding_ok` / `embedding_dim` / `embedding_error` / `degraded`。
+  注意 `ok` 字段故意保持恒为 `true`——看门狗靠它判断服务存活，改成 `false` 会导致反复重启。
+- **写记忆不再静默失败**：无向量时返回 `warning` 字段，明确告知"已保存但语义搜不到"。
+- **修复 pythonw 下服务崩溃**：`log_message` 直接写 `sys.stderr`，而 pythonw 下它是 `None`，
+  导致每个请求都抛异常、连接被立即关闭（表现为"服务在跑但连不上"）。
+- **`start.ps1` 增加模型校验**：原来只判 11434 端口通不通，空模型目录的实例照样"端口通"。
+  现在校验 `/api/tags` 里真有 `bge-m3`。**只告警，不强制重启用户的 Ollama**。
+
+### 打完补丁后
+
+1. 重启（停止.bat → 启动.bat）
+2. 访问 `http://127.0.0.1:8765/health`，确认 `embedding_ok: true`
+3. 若为 `false`：`ollama pull bge-m3`，然后 `POST /v1/maintenance` 补齐历史向量
+
+### 上一版改动（21:35，兼容性）
 
 - **不再写死本机 Python 路径**，改为自动探测（优先当前解释器，再找 LOCALAPPDATA）
 - **更新脚本重写**：找离线包不再只认 `start.ps1`；插件目录支持 3 种位置；单步失败不中断；每个被覆盖文件先备份到 `_backup_时间戳`，可回滚
