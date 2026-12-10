@@ -9,19 +9,32 @@
 | `qq-memory-offline-v12.zip` | 4.7 GB | **完整离线包**（AstrBot + Ollama + 模型 + 插件）。太大，不传 GitHub，见下方「大文件」 |
 | `qwen7b-kit.zip` | 4.7 GB | 7B 模型离线安装包（U 盘用）。太大，不传 GitHub |
 | `qq-memory-kit.zip` | 4.9 MB | 插件 + 记忆服务 + 控制台（已有 AstrBot 的人用） |
-| `qq-update-all.zip` | 238 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件。兼容性好，旧版本可直接打，失败可回滚 |
+| `qq-update-all.zip` | 241 KB | **全量更新补丁**：QQ 记忆 + 记忆库服务 + 控制台 + DSH 插件。兼容性好，旧版本可直接打，失败可回滚 |
 | `agent-plugins-kit.zip` | 45 KB | DSH 插件 + WorkBuddy 插件 |
-| `qq-memory-update-patch.zip` | 198 KB | 最小补丁（只含核心文件，不含 DSH 插件） |
+| `qq-memory-update-patch.zip` | 200 KB | 最小补丁（只含核心文件，不含 DSH 插件） |
 | `7zip-kit.zip` | 1.6 MB | 7-Zip 安装器（解压 4.7GB 包用） |
 | `qq-memory-autostart.zip` | 6 KB | 开机自启补丁 |
 
-## 最新补丁（2026-12-10 22:06）
+## 最新补丁（2026-12-10 22:33）
 
-`qq-update-all.zip` / `qq-memory-update-patch.zip` 均已更新，本次修的是**记忆库静默失效**故障。
+`qq-update-all.zip` / `qq-memory-update-patch.zip` 均已更新。
 
-### 故障：记忆能写但搜不到
+### 本次新增：重复内容自动提权
 
-Ollama 进程在跑，但模型目录是空的，`bge-m3` 不存在，`/api/embeddings` 返回 404。
+同一个事实反复记录时，以前只是去重保留一条，说十遍和说一遍没区别。现在累加「重复次数」并按次数提高排序权重：
+
+- 完全相同的文本再次写入 → `repeat_count + 1`，不新建条目
+- 换种说法但意思相同 → 语义相似度 ≥ 0.92 视为同一条
+- 权重对数增长且有上限，不会刷屏式重复把别的记忆压下去
+- 控制台卡片显示这条被记了几次
+
+历史条目想按新规则重算，调一次 `POST /v1/maintenance`（会扫全库，跑一会儿正常）。不调也能用。
+
+**改动文件**：`memory_service.py`、`dashboard.html`、`dsh-memory-native/index.js`
+
+### 上一版：修复记忆库静默失效
+
+**故障**：Ollama 进程在跑，但模型目录是空的，`bge-m3` 不存在，`/api/embeddings` 返回 404。
 记忆库写记忆时生成向量失败，异常被吞掉，照样返回"成功"，只把向量存 NULL。
 结果是**语义检索静默退化为关键词匹配**，而 `/health` 依然报 `ok: true`。
 
