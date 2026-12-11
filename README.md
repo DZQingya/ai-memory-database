@@ -2,9 +2,9 @@
 
 | 对方情况 | 发这个 | 怎么用 |
 |---|---|---|
-| **已经装过**，只想更新到最新 | `qq-update-all.zip`（259 KB） | 解压 → 双击 `一键更新.bat` → 按提示；失败会自动回滚 |
-| **没有 AstrBot**，要第一次装 | `qq-memory-kit.zip`（4.88 MB） | 需要对方先有 AstrBot 环境；解压后跑 `一键安装.bat` |
-| 只想更新核心、不要 DSH 插件 | `qq-memory-update-patch.zip`（223 KB） | 同上，最小补丁 |
+| **就发这一个**（首次安装 / 装过再更新都行） | `qq-memory-kit.zip`（4.90 MB / 36 条目） | 解压 → 双击 `一键安装.bat`。装过就重跑一次，等于覆盖更新（`app\` 覆盖、`data\` 保留）。需要对方已有 AstrBot |
+| 对方已装离线版，只想打补丁 | `qq-update-all.zip`（275 KB / 62 条目） | 解压 → 双击 `一键更新.bat`；失败自动回滚到 `_backup_时间戳` |
+| 只要核心、不要 DSH 插件 | `qq-memory-update-patch.zip`（239 KB / 38 条目） | 同上，最小补丁 |
 
 ⚠ **不要发 `qq-memory-offline-v12.zip`**（4.7 GB 离线整包）：它曾是「解压即用」的完整包，
 但里面含机主的 QQ 聊天记录库、按 QQ 号命名的协议端配置、真实 accessToken 和运行日志。
