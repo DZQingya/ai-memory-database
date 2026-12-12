@@ -1,4 +1,19 @@
-﻿## 补丁（2026-12-12 15:55）· 缓存命中率修复
+## 补丁（2026-12-12 16:46）· 插件包 BOM 修复
+
+DSH 插件列表里 `@local/dsh-memory-native` 显示「未运行 / 包不可用」，报错
+`Unexpected token "﻿" ... is not valid JSON`。
+
+| 项 | 说明 |
+|---|---|
+| 根因 | `package.json` 开头带 UTF-8 BOM（15:52 改版本号时被 PowerShell 写入），Node 的 `JSON.parse` 不认 BOM |
+| 修复 | 去掉 BOM，`JSON.parse` 校验通过；扫描其余插件包确认只有这一个中招 |
+| 影响包 | `agent-plugins-kit.zip`、`qq-update-all.zip` 已重建并逐字节自检；`qq-memory-kit.zip` / `qq-memory-update-patch.zip` 按定位不含 DSH 插件，无需变 |
+
+**升级后重启 DSH**，插件才会重新加载；加载失败过的包不会热重试。
+
+---
+
+## 补丁（2026-12-12 15:55）· 缓存命中率修复
 
 新对话缓存命中率低，根因在 DSH 记忆插件 `dsh-memory-native`：
 
