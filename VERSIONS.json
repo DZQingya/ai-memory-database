@@ -162,6 +162,18 @@
                 "workbuddy-memory-native 1.0.0",
                 "qq-memory-autostart 1.0.0"
             ]
+        },
+        "dsh-persona-profile": {
+            "version": "1.0.0",
+            "displayName": "DSH 人物风格画像",
+            "description": "从本机历史对话量出真实写作与工作习惯（消息长度、疑问率、单条要求数、是否要自证），把每个习惯变成 agent 的具体默认做法；每条结论带样本量与依据，猜错可静音且不再反弹。",
+            "archive": "dsh-persona-profile-v1.0.0.zip",
+            "entry": "在 DSH 插件页添加本地目录",
+            "appliesTo": "DSH desktop >= 1.0.0",
+            "contains": [
+                "dsh-persona-profile 1.0.0"
+            ],
+            "changelog": "1.0.0 首个版本：5 类行为测量 + 策略映射 + 纠正持久化；persona_show / persona_correct / persona_reset 三个工具；清洗 AI 回复误标为用户消息、任务记录误判雷区、小样本强度虚高三个坑。"
         }
     }
 }
