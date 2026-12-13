@@ -147,10 +147,10 @@
                                                     "changelog":  "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
                                                 },
                        "ai-memory-allinone":  {
-                                                  "version":  "1.0.0",
+                                                  "version":  "1.1.0",
                                                   "displayName":  "全量一键包",
                                                   "description":  "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-                                                  "archive":  "ai-memory-allinone-v1.0.0.zip",
+                                                  "archive":  "ai-memory-allinone-v1.1.0.zip",
                                                   "entry":  "一键安装.bat",
                                                   "appliesTo":  "Windows + DSH desktop",
                                                   "contains":  [
@@ -174,6 +174,22 @@
                                                                     "dsh-persona-profile 1.0.0"
                                                                 ],
                                                    "changelog":  "1.0.0 首个版本：5 类行为测量 + 策略映射 + 纠正持久化；persona_show / persona_correct / persona_reset 三个工具；清洗 AI 回复误标为用户消息、任务记录误判雷区、小样本强度虚高三个坑。"
-                                               }
+                                               },
+                       "dsh-image-studio":  {
+                                                "version":  "1.0.0",
+                                                "displayName":  "DSH 图像工作室",
+                                                "description":  "文生图 + 多 provider 路由 + 提示词智能优化 + 本地画廊，内置在 DSH 里。",
+                                                "archive":  "dsh-image-studio-v1.0.0.zip",
+                                                "entry":  "DSH 插件页添加本地目录",
+                                                "appliesTo":  "DSH desktop \u003e= 1.0.0"
+                                            },
+                       "dsh-file-locator":  {
+                                                "version":  "0.5.0",
+                                                "displayName":  "DSH 交付文件定位",
+                                                "description":  "列出每轮交付/写入/改动的文件，支持复制路径、在文件夹中显示、压缩（7-Zip/WinRAR/内置）、解压、回收站、打开方式等。",
+                                                "archive":  "dsh-file-locator-v0.5.0.zip",
+                                                "entry":  "DSH 插件页添加本地目录",
+                                                "appliesTo":  "DSH desktop \u003e= 1.0.0"
+                                            }
                    }
 }
