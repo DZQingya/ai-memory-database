@@ -10,7 +10,7 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.0.zip) | 1.3.0 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.1.zip) | 1.3.1 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.0.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.1.zip) | 1.0.1 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.1.zip) | 1.1.1 | 已装离线版打补丁，可回滚 |
-| 开机自启 | [qq-memory-autostart-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.1.zip) | 1.0.1 | 加开机自启 + 掉线自动拉起 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.2.zip) | 1.1.2 | 已装离线版打补丁，可回滚 |
+| 开机自启 | [qq-memory-autostart-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.2.zip) | 1.0.2 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-13）
 
+- **无窗口修复（1.3.1 / 补丁 1.1.2 / 自启 1.0.2）**：AstrBot 是控制台应用，venv 的 python.exe 会再起一个真正的 python 跑应用，那个子进程会带出黑色控制台窗口。现在守护脚本每轮巡检都会把它的可见窗口收掉（只隐藏窗口、不动进程），拉起后立即收；同时把 AstrBot 自身重启用的 `CREATE_NEW_CONSOLE` 改成 `CREATE_NO_WINDOW`，重启不再新开窗口。
 - **记忆库 1.1.1**：修控制台「连不上记忆服务 / Failed to fetch」。根因是 8765 端口被重复实例抢占（探活超时被误判离线 → 每分钟补拉一个 → Windows 允许重复绑定同一端口）。改为独占绑定、探活走缓存（4.1s → 35ms）、看门狗按进程创建时间校验身份。
 - **QQ 插件 1.0.1**：修显存门槛死循环。模型一加载空闲显存就掉到阈值下，于是永远判「显存不足」、总结无限推迟、QQ 记忆静默停写。模型已常驻时不再判。
 - **千问桥 1.0.2**：修从被污染环境启动后无窗口。`ELECTRON_RUN_AS_NODE=1` 被继承会让客户端退化成纯 Node 模式（端口通、无窗口、随即退出），启动前剥离它。
