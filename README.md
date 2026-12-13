@@ -6,26 +6,39 @@
 
 ## 下载（点开即下载）
 
+### 只想一键全装
+
+| 包 | 直链 | 版本 | 大小 | 说明 |
+|---|---|---|---|---|
+| **全量一键包** | [ai-memory-allinone-v1.3.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.0.zip) | 1.3.0 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+
 ### 发给朋友装这三个
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.0.zip) | 1.1.0 | 4.9 MB |
-| **DSH 插件** | [dsh-agent-plugins-v1.1.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.0.zip) | 1.1.0 | 46 KB |
-| **千问办公桥** | [qw-bridge-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.0.zip) | 1.0.0 | 86 KB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.1.zip) | 1.1.1 | 4.9 MB |
+| **DSH 插件** | [dsh-agent-plugins-v1.1.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.0.zip) | 1.1.0 | 266 KB |
+| **千问办公桥** | [qw-bridge-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.2.zip) | 1.0.2 | 88 KB |
 
 ### 按需
 
 | 包 | 直链 | 版本 | 用途 |
 |---|---|---|---|
-| **DSH 会话分类（一键包）** | [dsh-session-organizer-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-kit-v1.0.0.zip) | 1.0.0 | 双击装好，对话按主题归组 |
-| DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.0.zip) | 1.0.0 | 已在插件页手动装的人用 |
+| **DSH 会话分类（一键包）** | [dsh-session-organizer-kit-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-kit-v1.0.1.zip) | 1.0.1 | 双击装好，对话按主题归组 |
+| DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.0.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.0.zip) | 1.0.0 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.0.zip) | 1.1.0 | 已装离线版打补丁，可回滚 |
-| 开机自启 | [qq-memory-autostart-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.0.zip) | 1.0.0 | 加开机自启 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.1.zip) | 1.0.1 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.1.zip) | 1.1.1 | 已装离线版打补丁，可回滚 |
+| 开机自启 | [qq-memory-autostart-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.1.zip) | 1.0.1 | 加开机自启 + 掉线自动拉起 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
+
+### 本次更新（2026-12-13）
+
+- **记忆库 1.1.1**：修控制台「连不上记忆服务 / Failed to fetch」。根因是 8765 端口被重复实例抢占（探活超时被误判离线 → 每分钟补拉一个 → Windows 允许重复绑定同一端口）。改为独占绑定、探活走缓存（4.1s → 35ms）、看门狗按进程创建时间校验身份。
+- **QQ 插件 1.0.1**：修显存门槛死循环。模型一加载空闲显存就掉到阈值下，于是永远判「显存不足」、总结无限推迟、QQ 记忆静默停写。模型已常驻时不再判。
+- **千问桥 1.0.2**：修从被污染环境启动后无窗口。`ELECTRON_RUN_AS_NODE=1` 被继承会让客户端退化成纯 Node 模式（端口通、无窗口、随即退出），启动前剥离它。
+- **开机自启 1.0.1**：新增 `pipeline_guard.py`，探 6199 / 5099，掉线就拉起，只拉起不杀、带冷却、无弹窗。
 
 ### 大文件（走网盘/U 盘，不在仓库）
 

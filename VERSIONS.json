@@ -10,17 +10,17 @@
     "updatedAt": "2026-12-13",
     "components": {
         "ai-memory-suite": {
-            "version": "1.1.0",
+            "version": "1.1.1",
             "displayName": "AI 记忆库套件",
             "description": "记忆服务 + 控制台 + QQ 记忆插件 + 安装器。发给朋友的主包，是其他组件的前置底座。",
-            "archive": "ai-memory-suite-v1.1.0.zip",
+            "archive": "ai-memory-suite-v1.1.1.zip",
             "entry": "一键安装.bat",
             "contains": [
-                "memory_service 1.1.0",
+                "memory_service 1.1.1",
                 "dashboard 1.1.0",
-                "astrbot_plugin_qq_memory 1.0.0"
+                "astrbot_plugin_qq_memory 1.0.1"
             ],
-            "changelog": "1.1.0 修复图谱标签筛选失效（选标签后仍显示全库）；1.0.0 首个统一版本"
+            "changelog": "1.1.1 修复控制台 Failed to fetch（端口被重复实例抢占）；健康探针走缓存；看门狗按 PID 创建时间校验身份；新增 win_proc.py 进程探针；1.1.0 修复图谱标签筛选失效（选标签后仍显示全库）；1.0.0 首个统一版本"
         },
         "ai-memory-suite-offline": {
             "version": "1.0.0",
@@ -31,20 +31,21 @@
             "bigFile": true
         },
         "ai-memory-suite-patch": {
-            "version": "1.1.0",
+            "version": "1.1.1",
             "displayName": "AI 记忆库更新补丁",
             "description": "给已装离线版的人打补丁，自动备份可回滚。",
-            "archive": "ai-memory-suite-patch-v1.1.0.zip",
+            "archive": "ai-memory-suite-patch-v1.1.1.zip",
             "entry": "一键更新.bat",
             "appliesTo": "ai-memory-suite-offline >= 1.0.0"
         },
         "astrbot-plugin-qq-memory": {
-            "version": "1.0.0",
+            "version": "1.0.1",
             "displayName": "QQ 聊天记忆桥（单插件）",
             "description": "只更新 QQ 记忆插件的最小补丁。",
-            "archive": "astrbot-plugin-qq-memory-v1.0.0.zip",
+            "archive": "astrbot-plugin-qq-memory-v1.0.1.zip",
             "entry": "覆盖到插件目录",
-            "appliesTo": "ai-memory-suite >= 1.0.0"
+            "appliesTo": "ai-memory-suite >= 1.0.0",
+            "changelog": "1.0.1 修复显存门槛死循环（模型已常驻时不再判显存不足），总结不再无限推迟；1.0.0 首个版本"
         },
         "dsh-agent-plugins": {
             "version": "1.1.0",
@@ -66,18 +67,20 @@
             "entry": "在 WorkBuddy 插件市场里安装"
         },
         "qw-bridge": {
-            "version": "1.0.1",
+            "version": "1.0.2",
             "displayName": "千问办公 × DSH 桥",
             "description": "让千问办公走 DSH 的 provider，含识图插件。",
-            "archive": "qw-bridge-v1.0.1.zip",
-            "entry": "1-安装.bat"
+            "archive": "qw-bridge-v1.0.2.zip",
+            "entry": "1-安装.bat",
+            "changelog": "1.0.2 启动前剥离 ELECTRON_RUN_AS_NODE，修复从被污染环境启动后无窗口、无调试端口"
         },
         "qq-memory-autostart": {
-            "version": "1.0.0",
+            "version": "1.0.1",
             "displayName": "开机自启补丁",
             "description": "给记忆库加开机自启。",
-            "archive": "qq-memory-autostart-v1.0.0.zip",
-            "entry": "设置开机自启.bat"
+            "archive": "qq-memory-autostart-v1.0.1.zip",
+            "entry": "设置开机自启.bat",
+            "changelog": "1.0.1 新增 pipeline_guard.py 兜底探活，开机时补拉起掉线的 AstrBot / 协议端"
         },
         "7zip-kit": {
             "version": "1.0.0",
@@ -147,21 +150,22 @@
             "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
         },
         "ai-memory-allinone": {
-            "version": "1.2.0",
+            "version": "1.3.0",
             "displayName": "全量一键包",
             "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-            "archive": "ai-memory-allinone-v1.2.0.zip",
+            "archive": "ai-memory-allinone-v1.3.0.zip",
             "entry": "一键安装.bat",
             "appliesTo": "Windows + DSH desktop",
             "contains": [
-                "ai-memory-suite 1.1.0",
+                "ai-memory-suite 1.1.1",
                 "dsh-agent-plugins 1.1.0",
-                "qw-bridge 1.0.0",
+                "qw-bridge 1.0.2",
                 "dsh-workbuddy-bridge 1.0.0",
                 "qwenwork-memory-plugin 1.0.0",
                 "workbuddy-memory-native 1.0.0",
-                "qq-memory-autostart 1.0.0"
-            ]
+                "qq-memory-autostart 1.0.1"
+            ],
+            "changelog": "1.3.0 打包记忆库 1.1.1 / QQ 插件 1.0.1 / 千问桥 1.0.2 / 开机自启 1.0.1；修复控制台连不上、千问办公打不开、QQ 记忆静默停写三个故障"
         },
         "dsh-persona-profile": {
             "version": "1.0.0",
