@@ -152,9 +152,37 @@ switch ($Action) {
         Write-Host ""
     }
 
+    "links" {
+        $base = "https://github.com/DZQingya/ai-memory-database/raw/main"
+        Write-Host ""
+        Write-Host "  下载直链（点开即下载）" -ForegroundColor Cyan
+        Write-Host ""
+        foreach ($p in $m.components.PSObject.Properties) {
+            $c = $p.Value
+            if ($c.bigFile) { continue }
+            $name = Get-StandardName $p.Name $c.version
+            $exists = Test-Path (Join-Path $here $name)
+            $mark = if ($exists) { "" } else { "  (本地未生成)" }
+            Write-Host ("  {0,-34} v{1}" -f $c.displayName, $c.version)
+            Write-Host ("    {0}/{1}{2}" -f $base, $name, $mark) -ForegroundColor Green
+        }
+        Write-Host ""
+        Write-Host "  仓库首页：https://github.com/DZQingya/ai-memory-database" -ForegroundColor Gray
+        Write-Host ""
+    }
+
+    "markdown" {
+        $base = "https://github.com/DZQingya/ai-memory-database/raw/main"
+        foreach ($p in $m.components.PSObject.Properties) {
+            $c = $p.Value
+            if ($c.bigFile) { continue }
+            $name = Get-StandardName $p.Name $c.version
+            Write-Output ("- [{0} v{1}]({2}/{3})" -f $c.displayName, $c.version, $base, $name)
+        }
+    }
     default {
         Write-Host "未知操作：$Action" -ForegroundColor Red
-        Write-Host "可用：list / get / name / bump / stamp / check" -ForegroundColor Gray
+        Write-Host "可用：list / get / name / bump / stamp / check / links / markdown" -ForegroundColor Gray
         exit 1
     }
 }

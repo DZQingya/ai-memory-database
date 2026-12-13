@@ -93,6 +93,14 @@
                                           "description":  "U 盘拷贝用，4.7GB。",
                                           "archive":  "qwen7b-kit-v1.0.0.zip",
                                           "bigFile":  true
-                                      }
+                                      },
+                       "qwenwork-memory-plugin":  {
+                                                      "version":  "1.0.0",
+                                                      "displayName":  "千问办公记忆插件",
+                                                      "description":  "把统一记忆库接进千问办公：SessionStart/UserPromptSubmit hooks + 16 个 MCP 工具 + skills 使用规范。",
+                                                      "archive":  "qwenwork-memory-plugin-v1.0.0.zip",
+                                                      "entry":  "install.ps1",
+                                                      "appliesTo":  "ai-memory-suite \u003e= 1.0.0"
+                                                  }
                    }
 }
