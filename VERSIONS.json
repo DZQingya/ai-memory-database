@@ -1,0 +1,98 @@
+{
+    "$schema":  "./VERSIONS.schema.json",
+    "note":  "所有交付物的版本号唯一真源。改版本只改这里，打包脚本读它来命名和写 VERSION.txt。",
+    "semver":  "MAJOR.MINOR.PATCH",
+    "semverRule":  {
+                       "MAJOR":  "破坏性变更：配置格式不兼容、接口删除、需要手动迁移数据",
+                       "MINOR":  "新增功能，向后兼容",
+                       "PATCH":  "修 bug，行为不变"
+                   },
+    "updatedAt":  "2026-12-13",
+    "components":  {
+                       "ai-memory-suite":  {
+                                               "version":  "1.1.0",
+                                               "displayName":  "AI 记忆库套件",
+                                               "description":  "记忆服务 + 控制台 + QQ 记忆插件 + 安装器。发给朋友的主包，是其他组件的前置底座。",
+                                               "archive":  "ai-memory-suite-v1.1.0.zip",
+                                               "entry":  "一键安装.bat",
+                                               "contains":  [
+                                                                "memory_service 1.1.0",
+                                                                "dashboard 1.1.0",
+                                                                "astrbot_plugin_qq_memory 1.0.0"
+                                                            ],
+                                               "changelog":  "1.1.0 修复图谱标签筛选失效（选标签后仍显示全库）；1.0.0 首个统一版本"
+                                           },
+                       "ai-memory-suite-offline":  {
+                                                       "version":  "1.0.0",
+                                                       "displayName":  "AI 记忆库离线全量包",
+                                                       "description":  "AstrBot + Ollama + 模型 + 插件全内置，从零装用。4.7GB，走网盘/U盘。",
+                                                       "archive":  "ai-memory-suite-offline-v1.0.0.zip",
+                                                       "entry":  "启动.bat",
+                                                       "bigFile":  true
+                                                   },
+                       "ai-memory-suite-patch":  {
+                                                     "version":  "1.1.0",
+                                                     "displayName":  "AI 记忆库更新补丁",
+                                                     "description":  "给已装离线版的人打补丁，自动备份可回滚。",
+                                                     "archive":  "ai-memory-suite-patch-v1.1.0.zip",
+                                                     "entry":  "一键更新.bat",
+                                                     "appliesTo":  "ai-memory-suite-offline \u003e= 1.0.0"
+                                                 },
+                       "astrbot-plugin-qq-memory":  {
+                                                        "version":  "1.0.0",
+                                                        "displayName":  "QQ 聊天记忆桥（单插件）",
+                                                        "description":  "只更新 QQ 记忆插件的最小补丁。",
+                                                        "archive":  "astrbot-plugin-qq-memory-v1.0.0.zip",
+                                                        "entry":  "覆盖到插件目录",
+                                                        "appliesTo":  "ai-memory-suite \u003e= 1.0.0"
+                                                    },
+                       "dsh-agent-plugins":  {
+                                                 "version":  "1.1.0",
+                                                 "displayName":  "DSH 插件包",
+                                                 "description":  "dsh-memory + dsh-memory-native + dsh-step-cost 三个 DSH 插件。",
+                                                 "archive":  "dsh-agent-plugins-v1.1.0.zip",
+                                                 "entry":  "安装插件.bat",
+                                                 "contains":  [
+                                                                  "dsh-memory 1.0.0",
+                                                                  "dsh-memory-native 1.0.1",
+                                                                  "dsh-step-cost 0.2.0"
+                                                              ]
+                                             },
+                       "workbuddy-memory-native":  {
+                                                       "version":  "1.0.0",
+                                                       "displayName":  "WorkBuddy 记忆插件",
+                                                       "description":  "WorkBuddy 侧的本地市场插件。",
+                                                       "archive":  "workbuddy-memory-native-v1.0.0.zip",
+                                                       "entry":  "在 WorkBuddy 插件市场里安装"
+                                                   },
+                       "qw-bridge":  {
+                                         "version":  "1.0.0",
+                                         "displayName":  "千问办公 × DSH 桥",
+                                         "description":  "让千问办公走 DSH 的 provider，含识图插件。",
+                                         "archive":  "qw-bridge-v1.0.0.zip",
+                                         "entry":  "1-安装.bat"
+                                     },
+                       "qq-memory-autostart":  {
+                                                   "version":  "1.0.0",
+                                                   "displayName":  "开机自启补丁",
+                                                   "description":  "给记忆库加开机自启。",
+                                                   "archive":  "qq-memory-autostart-v1.0.0.zip",
+                                                   "entry":  "设置开机自启.bat"
+                                               },
+                       "7zip-kit":  {
+                                        "version":  "1.0.0",
+                                        "displayName":  "7-Zip 安装器",
+                                        "description":  "解压 4.7GB 离线包用。",
+                                        "archive":  "7zip-kit-v1.0.0.zip",
+                                        "entry":  "安装",
+                                        "external":  true
+                                    },
+                       "qwen7b-kit":  {
+                                          "version":  "1.0.0",
+                                          "displayName":  "7B 模型离线安装包",
+                                          "description":  "U 盘拷贝用，4.7GB。",
+                                          "archive":  "qwen7b-kit-v1.0.0.zip",
+                                          "bigFile":  true
+                                      }
+                   }
+}
