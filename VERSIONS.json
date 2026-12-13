@@ -103,10 +103,10 @@
                                                       "appliesTo":  "ai-memory-suite \u003e= 1.0.0"
                                                   },
                        "dsh-session-organizer":  {
-                                                     "version":  "1.0.0",
+                                                     "version":  "1.0.1",
                                                      "displayName":  "DSH 会话分类插件",
                                                      "description":  "把 DSH 里堆积的对话按主题归组，点一下打开。纯视图层：不移动文件、不改工作区归属、不影响记忆库同步。",
-                                                     "archive":  "dsh-session-organizer-v1.0.0.zip",
+                                                     "archive":  "dsh-session-organizer-v1.0.1.zip",
                                                      "entry":  "在 DSH 插件页添加本地目录",
                                                      "appliesTo":  "DSH desktop \u003e= 1.0.0",
                                                      "contains":  [
@@ -115,10 +115,10 @@
                                                      "changelog":  "1.0.0 首个版本：8 个主题分组 + 标题搜索 + 一键打开会话"
                                                  },
                        "dsh-session-organizer-kit":  {
-                                                         "version":  "1.0.0",
+                                                         "version":  "1.0.1",
                                                          "displayName":  "DSH 会话分类 · 一键包",
                                                          "description":  "含安装器，双击装好并登记进 DSH profile，适合不想手动操作的人。",
-                                                         "archive":  "dsh-session-organizer-kit-v1.0.0.zip",
+                                                         "archive":  "dsh-session-organizer-kit-v1.0.1.zip",
                                                          "entry":  "一键安装.bat",
                                                          "appliesTo":  "DSH desktop \u003e= 1.0.0",
                                                          "contains":  [
