@@ -124,6 +124,18 @@
             "contains": [
                 "dsh-session-organizer 1.0.0"
             ]
+        },
+        "dsh-auto-semver": {
+            "version": "1.0.0",
+            "displayName": "DSH 自动语义化版本",
+            "description": "每轮结束自动检测 git 改动，按改动推断 MAJOR/MINOR/PATCH，写回 VERSIONS.json 或 package.json，提交并打 tag。当前版本与工作区状态显示在系统提示里。不推送，构建产物不计入判定，合并/变基/冲突中自动跳过。",
+            "archive": "dsh-auto-semver-v1.0.0.zip",
+            "entry": "在 DSH 插件页添加本地目录",
+            "appliesTo": "DSH desktop >= 1.0.0",
+            "contains": [
+                "dsh-auto-semver 1.0.0"
+            ],
+            "changelog": "1.0.0 首个版本：轮次结束自动升版 + 系统提示状态行 + semver_status / semver_release 两个工具；支持外部登记表与多组件清单"
         }
     }
 }
