@@ -136,6 +136,32 @@
                 "dsh-auto-semver 1.0.0"
             ],
             "changelog": "1.0.0 首个版本：轮次结束自动升版 + 系统提示状态行 + semver_status / semver_release 两个工具；支持外部登记表与多组件清单"
+        },
+        "dsh-workbuddy-bridge": {
+            "version": "1.0.0",
+            "displayName": "WorkBuddy × DSH 桥",
+            "description": "让 DSH 通过本地桥使用 WorkBuddy 内置模型额度（含原生识图、流式思考、工具 schema）。",
+            "archive": "dsh-workbuddy-bridge-v1.0.0.zip",
+            "entry": "install.ps1",
+            "appliesTo": "DSH desktop >= 1.0.0",
+            "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
+        },
+        "ai-memory-allinone": {
+            "version": "1.0.0",
+            "displayName": "全量一键包",
+            "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
+            "archive": "ai-memory-allinone-v1.0.0.zip",
+            "entry": "一键安装.bat",
+            "appliesTo": "Windows + DSH desktop",
+            "contains": [
+                "ai-memory-suite 1.1.0",
+                "dsh-agent-plugins 1.1.0",
+                "qw-bridge 1.0.0",
+                "dsh-workbuddy-bridge 1.0.0",
+                "qwenwork-memory-plugin 1.0.0",
+                "workbuddy-memory-native 1.0.0",
+                "qq-memory-autostart 1.0.0"
+            ]
         }
     }
 }
