@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **记忆库（底座，必装）** | [ai-memory-suite-v1.1.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.4.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.2.zip) | 1.1.2 | 266 KB |
-| **千问办公桥** | [qw-bridge-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.2.zip) | 1.0.2 | 88 KB |
+| **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
 ### 按需
 
