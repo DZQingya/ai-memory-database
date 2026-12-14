@@ -10,14 +10,14 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.2.zip) | 1.3.2 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.3.zip) | 1.3.3 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.2.zip) | 1.1.2 | 4.9 MB |
-| **DSH 插件** | [dsh-agent-plugins-v1.1.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.0.zip) | 1.1.0 | 266 KB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.3.zip) | 1.1.2 | 4.9 MB |
+| **DSH 插件** | [dsh-agent-plugins-v1.1.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.1.zip) | 1.1.1 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.2.zip) | 1.0.2 | 88 KB |
 
 ### 按需
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.0.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.2.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.3.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.4.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-14）
 
+- **1.3.3 / 记忆插件 1.0.2（本次）**：降低每轮注入的开销。注入块头原来是 `updated="<毫秒时间戳>"`，每次渲染都变，导致 system prompt 每轮都变、DeepSeek 前缀缓存全废；改为内容指纹 `rev="<sha1前8位>"`，内容不变就命中缓存。同时简报压到 2 条记忆 + 3 条待办、单条 70/48 字符，相关记忆 2 条 × 80 字符，并把 QQ 群闲聊蒸馏出的待办从上下文里剔掉。实测单轮注入 348 → 175 字符。
 - **1.3.2 / 插件 1.0.2（本次）**：记忆库「管理」页的 8766 接口以前起来几秒就消失——`initialize()` 和后台循环的兜底会同时启动管理接口，两次并发都通过「还没启动」的检查，第二个 bind 撞车报 10048，失败分支又把成功那份引用清成 None。现在加锁串行化、成功才写回引用、并每 60 秒自检一次不在就重开。
 - **Ollama 纳入守护**：12-14 12:49 Ollama 自动升级（0.40.21→0.40.22），12:50 主进程退出、12:52 装完没重启，11434 整整消失 4 个半小时无人发现。守护现在探 11434，5 分钟一轮，不通就按「含 bge-m3 且模型最全」的目录拉起。
 ### 上一轮（2026-12-13）
