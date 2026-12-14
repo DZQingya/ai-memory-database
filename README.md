@@ -10,13 +10,13 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.5.zip) | 1.3.5 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.6.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.6.zip) | 1.3.6 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.4.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.5.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.2.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.0.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.2.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.5.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.6.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.6.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-14）
 
+- **1.3.6 / 套件 1.1.5（本次）**：修两个问题。① 控制台搜索结果每条显示两遍——数据库里 `summary` 常常就等于 `text`，前端把标题行和正文各渲染一次；已改成标题只取前 80 字。② 热重载加了数据库路径保护：重启记忆服务前先从 `/health` 读出当前库的绝对路径，用 `UNIFIED_MEMORY_DB` 钉死传给新进程，重启后再核对一遍。之前若解析错脚本路径，新进程会按自己旁边的 `data` 目录另建一个空库，看起来就是「记忆全没了」。
 - **1.3.5（本次）**：一键包自带热重载。装完由 `热重载.ps1` 自动重启记忆服务、AstrBot、千问桥，让它们加载最新代码，不必重启整机也不用重装。DSH 插件例外——实测只改插件文件不会让 DSH 重新执行 `apply()`，只能在重启桌面版时加载，脚本会明确说明而不是假装已生效。
 - **1.3.4 / 记忆插件 1.0.3（本次）**：记忆不再「每轮硬塞同样几条」，改为按本轮上下文自动匹配。查询会用本轮真实问题，纯追问（继续/改一下）沿用上一轮查询；已浮现的记忆在会话内锚定，每轮重新打分，仍相关就留着、不相关自然掉出（旧版是「注入过就永久排除」，导致后续轮次反而忘掉刚说过的事）；路径、端口、文件名等字面锚点参与加权；简报已覆盖更相关内容时不再硬凑补充段。另修 `/v1/context` 不返回 id 导致去重永远失效（同一条记忆在注入块里出现两次）。
 - **1.3.3 / 记忆插件 1.0.2（本次）**：降低每轮注入的开销。注入块头原来是 `updated="<毫秒时间戳>"`，每次渲染都变，导致 system prompt 每轮都变、DeepSeek 前缀缓存全废；改为内容指纹 `rev="<sha1前8位>"`，内容不变就命中缓存。同时简报压到 2 条记忆 + 3 条待办、单条 70/48 字符，相关记忆 2 条 × 80 字符，并把 QQ 群闲聊蒸馏出的待办从上下文里剔掉。实测单轮注入 348 → 175 字符。

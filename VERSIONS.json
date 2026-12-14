@@ -1,250 +1,250 @@
 {
-    "$schema": "./VERSIONS.schema.json",
-    "note": "所有交付物的版本号唯一真源。改版本只改这里，打包脚本读它来命名和写 VERSION.txt。",
-    "semver": "MAJOR.MINOR.PATCH",
-    "semverRule": {
-        "MAJOR": "破坏性变更：配置格式不兼容、接口删除、需要手动迁移数据",
-        "MINOR": "新增功能，向后兼容",
-        "PATCH": "修 bug，行为不变"
+  "$schema": "./VERSIONS.schema.json",
+  "note": "所有交付物的版本号唯一真源。改版本只改这里，打包脚本读它来命名和写 VERSION.txt。",
+  "semver": "MAJOR.MINOR.PATCH",
+  "semverRule": {
+    "MAJOR": "破坏性变更：配置格式不兼容、接口删除、需要手动迁移数据",
+    "MINOR": "新增功能，向后兼容",
+    "PATCH": "修 bug，行为不变"
+  },
+  "updatedAt": "2026-12-14",
+  "components": {
+    "ai-memory-suite": {
+      "version": "1.1.5",
+      "displayName": "AI 记忆库套件",
+      "description": "记忆服务 + 控制台 + QQ 记忆插件 + 安装器。发给朋友的主包，是其他组件的前置底座。",
+      "archive": "ai-memory-suite-v1.1.5.zip",
+      "entry": "一键安装.bat",
+      "contains": [
+        "memory_service 1.1.1",
+        "dashboard 1.1.0",
+        "astrbot_plugin_qq_memory 1.0.2"
+      ],
+      "changelog": "1.1.5 修控制台搜索结果每条显示两遍（summary 常等于 text，标题行又渲染一次全文）；1.1.4 /v1/context 补 id 字段"
     },
-    "updatedAt": "2026-12-14",
-    "components": {
-        "ai-memory-suite": {
-            "version": "1.1.4",
-            "displayName": "AI 记忆库套件",
-            "description": "记忆服务 + 控制台 + QQ 记忆插件 + 安装器。发给朋友的主包，是其他组件的前置底座。",
-            "archive": "ai-memory-suite-v1.1.4.zip",
-            "entry": "一键安装.bat",
-            "contains": [
-                "memory_service 1.1.1",
-                "dashboard 1.1.0",
-                "astrbot_plugin_qq_memory 1.0.2"
-            ],
-            "changelog": "1.1.4 /v1/context 的 memories 补 id 字段（客户端靠它去重，避免同一条记忆在注入块出现两次）；1.1.3 简报待办只取工作域"
-        },
-        "ai-memory-suite-offline": {
-            "version": "1.0.0",
-            "displayName": "AI 记忆库离线全量包",
-            "description": "AstrBot + Ollama + 模型 + 插件全内置，从零装用。4.7GB，走网盘/U盘。",
-            "archive": "ai-memory-suite-offline-v1.0.0.zip",
-            "entry": "启动.bat",
-            "bigFile": true
-        },
-        "ai-memory-suite-patch": {
-            "version": "1.1.5",
-            "displayName": "AI 记忆库更新补丁",
-            "description": "给已装离线版的人打补丁，自动备份可回滚。",
-            "archive": "ai-memory-suite-patch-v1.1.5.zip",
-            "entry": "一键更新.bat",
-            "appliesTo": "ai-memory-suite-offline >= 1.0.0",
-            "changelog": "1.1.5 带上上下文补 id 与记忆自动匹配插件新版"
-        },
-        "astrbot-plugin-qq-memory": {
-            "version": "1.0.2",
-            "displayName": "QQ 聊天记忆桥（单插件）",
-            "description": "只更新 QQ 记忆插件的最小补丁。",
-            "archive": "astrbot-plugin-qq-memory-v1.0.2.zip",
-            "entry": "覆盖到插件目录",
-            "appliesTo": "ai-memory-suite >= 1.0.0",
-            "changelog": "1.0.2 管理接口加锁串行化 + 每 60 秒自愈重开，修 8766 起来就消失；修两处漏引号导致的静默 NameError；1.0.1 修显存门槛死循环"
-        },
-        "dsh-agent-plugins": {
-            "version": "1.1.2",
-            "displayName": "DSH 插件包",
-            "description": "dsh-memory + dsh-memory-native + dsh-step-cost 三个 DSH 插件。",
-            "archive": "dsh-agent-plugins-v1.1.2.zip",
-            "entry": "安装插件.bat",
-            "contains": [
-                "dsh-memory 1.0.0",
-                "dsh-memory-native 1.0.3",
-                "dsh-step-cost 0.2.0"
-            ],
-            "changelog": "1.1.2 收进 dsh-memory-native 1.0.3（按上下文自动匹配记忆）"
-        },
-        "workbuddy-memory-native": {
-            "version": "1.0.0",
-            "displayName": "WorkBuddy 记忆插件",
-            "description": "WorkBuddy 侧的本地市场插件。",
-            "archive": "workbuddy-memory-native-v1.0.0.zip",
-            "entry": "在 WorkBuddy 插件市场里安装"
-        },
-        "qw-bridge": {
-            "version": "1.0.4",
-            "displayName": "千问办公 × DSH 桥",
-            "description": "让千问办公走 DSH 的 provider，含识图插件。",
-            "archive": "qw-bridge-v1.0.4.zip",
-            "entry": "1-安装.bat",
-            "changelog": "1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
-        },
-        "qq-memory-autostart": {
-            "version": "1.0.3",
-            "displayName": "开机自启补丁",
-            "description": "给记忆库加开机自启。",
-            "archive": "qq-memory-autostart-v1.0.3.zip",
-            "entry": "设置开机自启.bat",
-            "changelog": "1.0.3 守护范围扩到 Ollama(11434)，巡检 10 分钟缩到 5 分钟；模型目录改为「含 bge-m3 且最全」精确探测，修 Ollama 自动升级后库里缺 7b 目录选错；1.0.2 自动收掉 AstrBot 控制台窗口"
-        },
-        "7zip-kit": {
-            "version": "1.0.0",
-            "displayName": "7-Zip 安装器",
-            "description": "解压 4.7GB 离线包用。",
-            "archive": "7zip-kit-v1.0.0.zip",
-            "entry": "安装",
-            "external": true
-        },
-        "qwen7b-kit": {
-            "version": "1.0.0",
-            "displayName": "7B 模型离线安装包",
-            "description": "U 盘拷贝用，4.7GB。",
-            "archive": "qwen7b-kit-v1.0.0.zip",
-            "bigFile": true
-        },
-        "qwenwork-memory-plugin": {
-            "version": "1.0.0",
-            "displayName": "千问办公记忆插件",
-            "description": "把统一记忆库接进千问办公：SessionStart/UserPromptSubmit hooks + 16 个 MCP 工具 + skills 使用规范。",
-            "archive": "qwenwork-memory-plugin-v1.0.0.zip",
-            "entry": "install.ps1",
-            "appliesTo": "ai-memory-suite >= 1.0.0"
-        },
-        "dsh-session-organizer": {
-            "version": "1.0.1",
-            "displayName": "DSH 会话分类插件",
-            "description": "把 DSH 里堆积的对话按主题归组，点一下打开。纯视图层：不移动文件、不改工作区归属、不影响记忆库同步。",
-            "archive": "dsh-session-organizer-v1.0.1.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 1.0.0",
-            "contains": [
-                "dsh-session-organizer 1.0.0"
-            ],
-            "changelog": "1.0.0 首个版本：8 个主题分组 + 标题搜索 + 一键打开会话"
-        },
-        "dsh-session-organizer-kit": {
-            "version": "1.0.1",
-            "displayName": "DSH 会话分类 · 一键包",
-            "description": "含安装器，双击装好并登记进 DSH profile，适合不想手动操作的人。",
-            "archive": "dsh-session-organizer-kit-v1.0.1.zip",
-            "entry": "一键安装.bat",
-            "appliesTo": "DSH desktop >= 1.0.0",
-            "contains": [
-                "dsh-session-organizer 1.0.0"
-            ]
-        },
-        "dsh-auto-semver": {
-            "version": "1.0.0",
-            "displayName": "DSH 自动语义化版本",
-            "description": "每轮结束自动检测 git 改动，按改动推断 MAJOR/MINOR/PATCH，写回 VERSIONS.json 或 package.json，提交并打 tag。当前版本与工作区状态显示在系统提示里。不推送，构建产物不计入判定，合并/变基/冲突中自动跳过。",
-            "archive": "dsh-auto-semver-v1.0.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 1.0.0",
-            "contains": [
-                "dsh-auto-semver 1.0.0"
-            ],
-            "changelog": "1.0.0 首个版本：轮次结束自动升版 + 系统提示状态行 + semver_status / semver_release 两个工具；支持外部登记表与多组件清单"
-        },
-        "dsh-workbuddy-bridge": {
-            "version": "1.0.0",
-            "displayName": "WorkBuddy × DSH 桥",
-            "description": "让 DSH 通过本地桥使用 WorkBuddy 内置模型额度（含原生识图、流式思考、工具 schema）。",
-            "archive": "dsh-workbuddy-bridge-v1.0.0.zip",
-            "entry": "install.ps1",
-            "appliesTo": "DSH desktop >= 1.0.0",
-            "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
-        },
-        "ai-memory-allinone": {
-            "version": "1.3.5",
-            "displayName": "全量一键包",
-            "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-            "archive": "ai-memory-allinone-v1.3.5.zip",
-            "entry": "一键安装.bat",
-            "appliesTo": "Windows + DSH desktop",
-            "contains": [
-                "ai-memory-suite 1.1.4",
-                "dsh-agent-plugins 1.1.2",
-                "qw-bridge 1.0.2",
-                "dsh-workbuddy-bridge 1.0.0",
-                "qwenwork-memory-plugin 1.0.0",
-                "workbuddy-memory-native 1.0.0",
-                "qq-memory-autostart 1.0.3"
-            ],
-            "changelog": "1.3.5 一键包自带热重载：装完自动重启记忆服务/AstrBot/千问桥加载新代码，不必重启整机也不用重装；DSH 插件改为明确提示（运行中无法替换插件代码）；1.3.4 记忆按上下文自动匹配"
-        },
-        "dsh-persona-profile": {
-            "version": "1.0.0",
-            "displayName": "DSH 人物风格画像",
-            "description": "从本机历史对话量出真实写作与工作习惯（消息长度、疑问率、单条要求数、是否要自证），把每个习惯变成 agent 的具体默认做法；每条结论带样本量与依据，猜错可静音且不再反弹。",
-            "archive": "dsh-persona-profile-v1.0.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 1.0.0",
-            "contains": [
-                "dsh-persona-profile 1.0.0"
-            ],
-            "changelog": "1.0.0 首个版本：5 类行为测量 + 策略映射 + 纠正持久化；persona_show / persona_correct / persona_reset 三个工具；清洗 AI 回复误标为用户消息、任务记录误判雷区、小样本强度虚高三个坑。"
-        },
-        "dsh-file-locator": {
-            "version": "0.5.1",
-            "displayName": "DSH 交付文件定位",
-            "description": "列出每轮交付/写入/改动的文件，支持复制路径、在文件夹中显示、压缩（7-Zip/WinRAR/内置）、解压、回收站、打开方式等。",
-            "archive": "dsh-file-locator-v0.5.1.zip",
-            "entry": "DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 1.0.0"
-        },
-        "dsh-memory": {
-            "version": "1.0.0",
-            "displayName": "DSH 记忆插件（老版，5 个工具）",
-            "description": "DSH 记忆插件（老版，5 个工具）",
-            "archive": "dsh-memory-v1.0.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 0.2.2"
-        },
-        "dsh-memory-native": {
-            "version": "1.0.3",
-            "displayName": "DSH 记忆插件（原生注入版，推荐）",
-            "description": "DSH 记忆插件（原生注入版，推荐）",
-            "archive": "dsh-memory-native-v1.0.3.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 0.2.2",
-            "changelog": "1.0.3 记忆改为按本轮上下文自动匹配：查询带上下文且追问沿用上一轮（不再查空）、会话内锚定并每轮重新打分（不再注入过就永久排除）、路径/端口/文件名等字面锚点加权、简报已覆盖更优内容时不再硬凑补充段；简报恢复 3 条记忆 + 4 条待办不做瘦身。1.0.2 注入块改内容指纹修前缀缓存"
-        },
-        "dsh-step-cost": {
-            "version": "0.2.0",
-            "displayName": "DSH 步数/成本显示",
-            "description": "DSH 步数/成本显示",
-            "archive": "dsh-step-cost-v0.2.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 0.2.2"
-        },
-        "dsh-browser": {
-            "version": "1.0.0",
-            "displayName": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
-            "description": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
-            "archive": "dsh-browser-v1.0.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 0.2.2"
-        },
-        "dsh-ppt-studio": {
-            "version": "1.0.0",
-            "displayName": "课堂 PPT（大字号 16:9 课件 + 版式预览）",
-            "description": "课堂 PPT（大字号 16:9 课件 + 版式预览）",
-            "archive": "dsh-ppt-studio-v1.0.0.zip",
-            "entry": "在 DSH 插件页添加本地目录",
-            "appliesTo": "DSH desktop >= 0.2.2"
-        },
-        "dsh-webchat-bridge": {
-            "version": "1.0.0",
-            "displayName": "网页版 AI 对话桥",
-            "description": "把浏览器里已登录的网页版 AI 对话（DeepSeek/ChatGPT/Claude/Gemini/千问网页版）封装成本地 OpenAI 兼容接口，端口 18669。",
-            "archive": "dsh-webchat-bridge-v1.0.0.zip",
-            "entry": "install.ps1",
-            "appliesTo": "Windows + Node.js + 已登录的浏览器"
-        },
-        "dsh-browser-extension": {
-            "version": "1.0.0",
-            "displayName": "DSH 浏览器扩展（Edge/Chrome 通用）",
-            "description": "让 DSH 驱动浏览器的 MV3 扩展。一份代码，Edge 和 Chrome 都能加载。可单独安装/更新，不必重装插件。",
-            "archive": "dsh-browser-extension-v1.0.0.zip",
-            "entry": "解压后在 edge://extensions 或 chrome://extensions 里「加载解压缩的扩展」",
-            "appliesTo": "Chrome >= 116 / Edge 同内核版本"
-        }
+    "ai-memory-suite-offline": {
+      "version": "1.0.0",
+      "displayName": "AI 记忆库离线全量包",
+      "description": "AstrBot + Ollama + 模型 + 插件全内置，从零装用。4.7GB，走网盘/U盘。",
+      "archive": "ai-memory-suite-offline-v1.0.0.zip",
+      "entry": "启动.bat",
+      "bigFile": true
+    },
+    "ai-memory-suite-patch": {
+      "version": "1.1.6",
+      "displayName": "AI 记忆库更新补丁",
+      "description": "给已装离线版的人打补丁，自动备份可回滚。",
+      "archive": "ai-memory-suite-patch-v1.1.6.zip",
+      "entry": "一键更新.bat",
+      "appliesTo": "ai-memory-suite-offline >= 1.0.0",
+      "changelog": "1.1.6 带上控制台重复渲染修复与热重载防切库"
+    },
+    "astrbot-plugin-qq-memory": {
+      "version": "1.0.2",
+      "displayName": "QQ 聊天记忆桥（单插件）",
+      "description": "只更新 QQ 记忆插件的最小补丁。",
+      "archive": "astrbot-plugin-qq-memory-v1.0.2.zip",
+      "entry": "覆盖到插件目录",
+      "appliesTo": "ai-memory-suite >= 1.0.0",
+      "changelog": "1.0.2 管理接口加锁串行化 + 每 60 秒自愈重开，修 8766 起来就消失；修两处漏引号导致的静默 NameError；1.0.1 修显存门槛死循环"
+    },
+    "dsh-agent-plugins": {
+      "version": "1.1.2",
+      "displayName": "DSH 插件包",
+      "description": "dsh-memory + dsh-memory-native + dsh-step-cost 三个 DSH 插件。",
+      "archive": "dsh-agent-plugins-v1.1.2.zip",
+      "entry": "安装插件.bat",
+      "contains": [
+        "dsh-memory 1.0.0",
+        "dsh-memory-native 1.0.3",
+        "dsh-step-cost 0.2.0"
+      ],
+      "changelog": "1.1.2 收进 dsh-memory-native 1.0.3（按上下文自动匹配记忆）"
+    },
+    "workbuddy-memory-native": {
+      "version": "1.0.0",
+      "displayName": "WorkBuddy 记忆插件",
+      "description": "WorkBuddy 侧的本地市场插件。",
+      "archive": "workbuddy-memory-native-v1.0.0.zip",
+      "entry": "在 WorkBuddy 插件市场里安装"
+    },
+    "qw-bridge": {
+      "version": "1.0.4",
+      "displayName": "千问办公 × DSH 桥",
+      "description": "让千问办公走 DSH 的 provider，含识图插件。",
+      "archive": "qw-bridge-v1.0.4.zip",
+      "entry": "1-安装.bat",
+      "changelog": "1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
+    },
+    "qq-memory-autostart": {
+      "version": "1.0.3",
+      "displayName": "开机自启补丁",
+      "description": "给记忆库加开机自启。",
+      "archive": "qq-memory-autostart-v1.0.3.zip",
+      "entry": "设置开机自启.bat",
+      "changelog": "1.0.3 守护范围扩到 Ollama(11434)，巡检 10 分钟缩到 5 分钟；模型目录改为「含 bge-m3 且最全」精确探测，修 Ollama 自动升级后库里缺 7b 目录选错；1.0.2 自动收掉 AstrBot 控制台窗口"
+    },
+    "7zip-kit": {
+      "version": "1.0.0",
+      "displayName": "7-Zip 安装器",
+      "description": "解压 4.7GB 离线包用。",
+      "archive": "7zip-kit-v1.0.0.zip",
+      "entry": "安装",
+      "external": true
+    },
+    "qwen7b-kit": {
+      "version": "1.0.0",
+      "displayName": "7B 模型离线安装包",
+      "description": "U 盘拷贝用，4.7GB。",
+      "archive": "qwen7b-kit-v1.0.0.zip",
+      "bigFile": true
+    },
+    "qwenwork-memory-plugin": {
+      "version": "1.0.0",
+      "displayName": "千问办公记忆插件",
+      "description": "把统一记忆库接进千问办公：SessionStart/UserPromptSubmit hooks + 16 个 MCP 工具 + skills 使用规范。",
+      "archive": "qwenwork-memory-plugin-v1.0.0.zip",
+      "entry": "install.ps1",
+      "appliesTo": "ai-memory-suite >= 1.0.0"
+    },
+    "dsh-session-organizer": {
+      "version": "1.0.1",
+      "displayName": "DSH 会话分类插件",
+      "description": "把 DSH 里堆积的对话按主题归组，点一下打开。纯视图层：不移动文件、不改工作区归属、不影响记忆库同步。",
+      "archive": "dsh-session-organizer-v1.0.1.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 1.0.0",
+      "contains": [
+        "dsh-session-organizer 1.0.0"
+      ],
+      "changelog": "1.0.0 首个版本：8 个主题分组 + 标题搜索 + 一键打开会话"
+    },
+    "dsh-session-organizer-kit": {
+      "version": "1.0.1",
+      "displayName": "DSH 会话分类 · 一键包",
+      "description": "含安装器，双击装好并登记进 DSH profile，适合不想手动操作的人。",
+      "archive": "dsh-session-organizer-kit-v1.0.1.zip",
+      "entry": "一键安装.bat",
+      "appliesTo": "DSH desktop >= 1.0.0",
+      "contains": [
+        "dsh-session-organizer 1.0.0"
+      ]
+    },
+    "dsh-auto-semver": {
+      "version": "1.0.0",
+      "displayName": "DSH 自动语义化版本",
+      "description": "每轮结束自动检测 git 改动，按改动推断 MAJOR/MINOR/PATCH，写回 VERSIONS.json 或 package.json，提交并打 tag。当前版本与工作区状态显示在系统提示里。不推送，构建产物不计入判定，合并/变基/冲突中自动跳过。",
+      "archive": "dsh-auto-semver-v1.0.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 1.0.0",
+      "contains": [
+        "dsh-auto-semver 1.0.0"
+      ],
+      "changelog": "1.0.0 首个版本：轮次结束自动升版 + 系统提示状态行 + semver_status / semver_release 两个工具；支持外部登记表与多组件清单"
+    },
+    "dsh-workbuddy-bridge": {
+      "version": "1.0.0",
+      "displayName": "WorkBuddy × DSH 桥",
+      "description": "让 DSH 通过本地桥使用 WorkBuddy 内置模型额度（含原生识图、流式思考、工具 schema）。",
+      "archive": "dsh-workbuddy-bridge-v1.0.0.zip",
+      "entry": "install.ps1",
+      "appliesTo": "DSH desktop >= 1.0.0",
+      "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
+    },
+    "ai-memory-allinone": {
+      "version": "1.3.6",
+      "displayName": "全量一键包",
+      "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
+      "archive": "ai-memory-allinone-v1.3.6.zip",
+      "entry": "一键安装.bat",
+      "appliesTo": "Windows + DSH desktop",
+      "contains": [
+        "ai-memory-suite 1.1.5",
+        "dsh-agent-plugins 1.1.2",
+        "qw-bridge 1.0.4",
+        "dsh-workbuddy-bridge 1.0.0",
+        "qwenwork-memory-plugin 1.0.0",
+        "workbuddy-memory-native 1.0.0",
+        "qq-memory-autostart 1.0.3"
+      ],
+      "changelog": "1.3.6 热重载加数据库路径保护：重启记忆服务前先从 /health 取当前库，用 UNIFIED_MEMORY_DB 钉死，重启后核对，防止解析错脚本路径时连到空库（就是「记忆全没了」）；控制台搜索结果不再重复显示；1.3.5 一键包自带热重载"
+    },
+    "dsh-persona-profile": {
+      "version": "1.0.0",
+      "displayName": "DSH 人物风格画像",
+      "description": "从本机历史对话量出真实写作与工作习惯（消息长度、疑问率、单条要求数、是否要自证），把每个习惯变成 agent 的具体默认做法；每条结论带样本量与依据，猜错可静音且不再反弹。",
+      "archive": "dsh-persona-profile-v1.0.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 1.0.0",
+      "contains": [
+        "dsh-persona-profile 1.0.0"
+      ],
+      "changelog": "1.0.0 首个版本：5 类行为测量 + 策略映射 + 纠正持久化；persona_show / persona_correct / persona_reset 三个工具；清洗 AI 回复误标为用户消息、任务记录误判雷区、小样本强度虚高三个坑。"
+    },
+    "dsh-file-locator": {
+      "version": "0.5.1",
+      "displayName": "DSH 交付文件定位",
+      "description": "列出每轮交付/写入/改动的文件，支持复制路径、在文件夹中显示、压缩（7-Zip/WinRAR/内置）、解压、回收站、打开方式等。",
+      "archive": "dsh-file-locator-v0.5.1.zip",
+      "entry": "DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 1.0.0"
+    },
+    "dsh-memory": {
+      "version": "1.0.0",
+      "displayName": "DSH 记忆插件（老版，5 个工具）",
+      "description": "DSH 记忆插件（老版，5 个工具）",
+      "archive": "dsh-memory-v1.0.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 0.2.2"
+    },
+    "dsh-memory-native": {
+      "version": "1.0.3",
+      "displayName": "DSH 记忆插件（原生注入版，推荐）",
+      "description": "DSH 记忆插件（原生注入版，推荐）",
+      "archive": "dsh-memory-native-v1.0.3.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 0.2.2",
+      "changelog": "1.0.3 记忆改为按本轮上下文自动匹配：查询带上下文且追问沿用上一轮（不再查空）、会话内锚定并每轮重新打分（不再注入过就永久排除）、路径/端口/文件名等字面锚点加权、简报已覆盖更优内容时不再硬凑补充段；简报恢复 3 条记忆 + 4 条待办不做瘦身。1.0.2 注入块改内容指纹修前缀缓存"
+    },
+    "dsh-step-cost": {
+      "version": "0.2.0",
+      "displayName": "DSH 步数/成本显示",
+      "description": "DSH 步数/成本显示",
+      "archive": "dsh-step-cost-v0.2.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 0.2.2"
+    },
+    "dsh-browser": {
+      "version": "1.0.0",
+      "displayName": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
+      "description": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
+      "archive": "dsh-browser-v1.0.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 0.2.2"
+    },
+    "dsh-ppt-studio": {
+      "version": "1.0.0",
+      "displayName": "课堂 PPT（大字号 16:9 课件 + 版式预览）",
+      "description": "课堂 PPT（大字号 16:9 课件 + 版式预览）",
+      "archive": "dsh-ppt-studio-v1.0.0.zip",
+      "entry": "在 DSH 插件页添加本地目录",
+      "appliesTo": "DSH desktop >= 0.2.2"
+    },
+    "dsh-webchat-bridge": {
+      "version": "1.0.0",
+      "displayName": "网页版 AI 对话桥",
+      "description": "把浏览器里已登录的网页版 AI 对话（DeepSeek/ChatGPT/Claude/Gemini/千问网页版）封装成本地 OpenAI 兼容接口，端口 18669。",
+      "archive": "dsh-webchat-bridge-v1.0.0.zip",
+      "entry": "install.ps1",
+      "appliesTo": "Windows + Node.js + 已登录的浏览器"
+    },
+    "dsh-browser-extension": {
+      "version": "1.0.0",
+      "displayName": "DSH 浏览器扩展（Edge/Chrome 通用）",
+      "description": "让 DSH 驱动浏览器的 MV3 扩展。一份代码，Edge 和 Chrome 都能加载。可单独安装/更新，不必重装插件。",
+      "archive": "dsh-browser-extension-v1.0.0.zip",
+      "entry": "解压后在 edge://extensions 或 chrome://extensions 里「加载解压缩的扩展」",
+      "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     }
+  }
 }
