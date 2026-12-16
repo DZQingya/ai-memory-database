@@ -59,10 +59,11 @@
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| `ai-memory-suite-offline-v1.0.0.zip` | 4.7 GB | 完整离线包（AstrBot + Ollama + 模型） |
-| `qwen7b-kit-v1.0.0.zip` | 4.7 GB | 7B 模型离线包 |
+| `qq-memory-offline-v12.zip` | 4827.9 MB | 完整离线包（AstrBot + Ollama + 模型） |
+| `qwen7b-kit.zip` | 4684 MB | 7B 模型离线包 |
+| `osu-给朋友.zip` | 452.2 MB | 附录资源 |
 
-超 GitHub 单文件 2 GB 限制。校验值见 `BIG-FILES.sha256`。
+超 GitHub 单文件 2 GB 限制。**文件名与校验值以 `BIG-FILES.sha256` 为准**（README 这里只是索引；两者对不上时改 README，别改清单）。
 
 ## 版本规则
 
