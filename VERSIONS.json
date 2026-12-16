@@ -22,14 +22,6 @@
       ],
       "changelog": "1.1.8 修复上一版构建回退：本包里的 QQ 插件与 memory_service 现在是源码同版本（1.1.7 曾打进 12-13 的旧插件，缺 8766 鉴权加固）。功能：分层记忆 L0-L4 + decision 归 L1 + AI 推断限高 + 8765 Host 校验（含 IPv6 修正）；修复 Host 校验的两个问题：urlsplit 未导入导致所有请求 403（服务不可用）、解析失败时应跳过该层而非静默全禁，IPv6 的 [::1]:端口 现在能正常访问；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；补入 memory_watchdog.py（断流报警器）"
     },
-    "ai-memory-suite-offline": {
-      "version": "1.0.0",
-      "displayName": "AI 记忆库离线全量包",
-      "description": "AstrBot + Ollama + 模型 + 插件全内置，从零装用。4.7GB，走网盘/U盘。",
-      "archive": "ai-memory-suite-offline-v1.0.0.zip",
-      "entry": "启动.bat",
-      "bigFile": true
-    },
     "ai-memory-suite-patch": {
       "version": "1.1.11",
       "displayName": "AI 记忆库更新补丁",
@@ -77,14 +69,6 @@
       "entry": "1-安装.bat",
       "changelog": "1.0.6 包内新增《使用文档.md》（面向使用者的安装/握手/选模型/排障/卸载）；1.0.5 修复分发包内含本机绝对路径：守护入口改为 qw-guard.vbs.template，安装时按目标机的 node 与目录生成；1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
     },
-    "wb-bridge": {
-      "version": "1.0.1",
-      "displayName": "WorkBuddy × DSH 桥",
-      "description": "让 DSH 直接用 WorkBuddy 的模型额度（127.0.0.1:18666），含登录态捕获、provider 写入与守护。",
-      "archive": "wb-bridge-1.0.1.zip",
-      "entry": "1-安装.bat",
-      "changelog": "1.0.1 包内新增《使用文档.md》；1.0.0 首个一键安装包：探测 Node/WorkBuddy、写 workbuddy provider（15 模型）、注册开机自启与 3 分钟守护、附诊断与刷新登录态"
-    },
     "qq-memory-autostart": {
       "version": "1.0.3",
       "displayName": "开机自启补丁",
@@ -100,13 +84,6 @@
       "archive": "7zip-kit-v1.0.0.zip",
       "entry": "安装",
       "external": true
-    },
-    "qwen7b-kit": {
-      "version": "1.0.0",
-      "displayName": "7B 模型离线安装包",
-      "description": "U 盘拷贝用，4.7GB。",
-      "archive": "qwen7b-kit-v1.0.0.zip",
-      "bigFile": true
     },
     "qwenwork-memory-plugin": {
       "version": "1.0.0",
