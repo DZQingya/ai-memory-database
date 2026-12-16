@@ -49,24 +49,25 @@
       "changelog": "1.0.3 管理接口 8766 加固：不再返回 Access-Control-Allow-Origin: *，只放行本机来源并校验 Host（原来任意网页可跨域停掉记忆服务、杀 Ollama、读会话 key）；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）"
     },
     "dsh-agent-plugins": {
-      "version": "1.1.4",
+      "version": "1.1.5",
       "displayName": "DSH 插件包",
       "description": "dsh-memory + dsh-memory-native + dsh-step-cost 三个 DSH 插件。",
-      "archive": "dsh-agent-plugins-v1.1.4.zip",
+      "archive": "dsh-agent-plugins-v1.1.5.zip",
       "entry": "安装插件.bat",
       "contains": [
         "dsh-memory 1.0.0",
         "dsh-memory-native 1.0.3",
         "dsh-step-cost 0.2.0"
       ],
-      "changelog": "1.1.3 dsh-memory-native 更新为源码最新（原先落后一个版本）；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）"
+      "changelog": "1.1.3 dsh-memory-native 更新为源码最新（原先落后一个版本）；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）"
     },
     "workbuddy-memory-native": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "WorkBuddy 记忆插件",
       "description": "WorkBuddy 侧的本地市场插件。",
-      "archive": "workbuddy-memory-native-v1.0.0.zip",
-      "entry": "在 WorkBuddy 插件市场里安装"
+      "archive": "workbuddy-memory-native-v1.0.1.zip",
+      "entry": "在 WorkBuddy 插件市场里安装",
+      "changelog": "1.0.1 剔除误打包的 hooks/usage.json（运行时计数，含记忆 UUID）"
     },
     "qw-bridge": {
       "version": "1.0.4",
@@ -160,22 +161,22 @@
       "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
     },
     "ai-memory-allinone": {
-      "version": "1.3.11",
+      "version": "1.3.12",
       "displayName": "全量一键包",
       "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-      "archive": "ai-memory-allinone-v1.3.11.zip",
+      "archive": "ai-memory-allinone-v1.3.12.zip",
       "entry": "一键安装.bat",
       "appliesTo": "Windows + DSH desktop",
       "contains": [
         "ai-memory-suite 1.1.10",
-        "dsh-agent-plugins 1.1.4",
+        "dsh-agent-plugins 1.1.5",
         "qw-bridge 1.0.4",
         "dsh-workbuddy-bridge 1.0.0",
         "qwenwork-memory-plugin 1.0.0",
-        "workbuddy-memory-native 1.0.0",
+        "workbuddy-memory-native 1.0.1",
         "qq-memory-autostart 1.0.3"
       ],
-      "changelog": "1.3.9 修复构建回退：包内 memory_service 与 dsh-memory-native 都对齐源码最新；1.3.8 修分层口径与 8765/8766 鉴权；修复 Host 校验的两个问题：urlsplit 未导入导致所有请求 403（服务不可用）、解析失败时应跳过该层而非静默全禁，IPv6 的 [::1]:端口 现在能正常访问；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；补入 memory_watchdog.py"
+      "changelog": "1.3.9 修复构建回退：包内 memory_service 与 dsh-memory-native 都对齐源码最新；1.3.8 修分层口径与 8765/8766 鉴权；修复 Host 校验的两个问题：urlsplit 未导入导致所有请求 403（服务不可用）、解析失败时应跳过该层而非静默全禁，IPv6 的 [::1]:端口 现在能正常访问；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；补入 memory_watchdog.py；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）"
     },
     "dsh-persona-profile": {
       "version": "1.0.0",
@@ -206,13 +207,13 @@
       "appliesTo": "DSH desktop >= 0.2.2"
     },
     "dsh-memory-native": {
-      "version": "1.0.5",
+      "version": "1.0.6",
       "displayName": "DSH 记忆插件（原生注入版，推荐）",
       "description": "DSH 记忆插件（原生注入版，推荐）",
-      "archive": "dsh-memory-native-v1.0.5.zip",
+      "archive": "dsh-memory-native-v1.0.6.zip",
       "entry": "在 DSH 插件页添加本地目录",
       "appliesTo": "DSH desktop >= 0.2.2",
-      "changelog": "1.0.4 同步源码最新 index.js（原包落后一个版本）；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）"
+      "changelog": "1.0.6 同步 cordis.patch.yml 到源码（原先缺 showTasks:false，走单插件包装机会把待办段重新打开）"
     },
     "dsh-step-cost": {
       "version": "0.2.0",
@@ -223,12 +224,13 @@
       "appliesTo": "DSH desktop >= 0.2.2"
     },
     "dsh-browser": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
       "description": "浏览器控制（驱动 Edge/Chrome 读页面、点击、截图）",
-      "archive": "dsh-browser-v1.0.0.zip",
+      "archive": "dsh-browser-v1.0.1.zip",
       "entry": "在 DSH 插件页添加本地目录",
-      "appliesTo": "DSH desktop >= 0.2.2"
+      "appliesTo": "DSH desktop >= 0.2.2",
+      "changelog": "1.0.1 剔除误打包的 lib/tool.js.bak-schema"
     },
     "dsh-ppt-studio": {
       "version": "1.0.0",
