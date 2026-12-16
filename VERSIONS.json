@@ -7,20 +7,20 @@
     "MINOR": "新增功能，向后兼容",
     "PATCH": "修 bug，行为不变"
   },
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-17",
   "components": {
     "ai-memory-suite": {
-      "version": "1.1.5",
+      "version": "1.1.6",
       "displayName": "AI 记忆库套件",
       "description": "记忆服务 + 控制台 + QQ 记忆插件 + 安装器。发给朋友的主包，是其他组件的前置底座。",
-      "archive": "ai-memory-suite-v1.1.5.zip",
+      "archive": "ai-memory-suite-v1.1.6.zip",
       "entry": "一键安装.bat",
       "contains": [
         "memory_service 1.1.1",
         "dashboard 1.1.0",
         "astrbot_plugin_qq_memory 1.0.2"
       ],
-      "changelog": "1.1.5 修控制台搜索结果每条显示两遍（summary 常等于 text，标题行又渲染一次全文）；1.1.4 /v1/context 补 id 字段"
+      "changelog": "1.1.6 接入分层记忆 L0-L4：身份/长期/项目/事件/原文各用不同半衰期，衰减从「最后一次被检索命中」起算，重复使用与高重要度有保底，pinned 永不衰减；新增 assertion 字段区分用户陈述/AI 推断/外部事实，AI 推断重要度封顶 0.55；审计表加触发器禁止 UPDATE/DELETE；1.1.5 修控制台重复渲染"
     },
     "ai-memory-suite-offline": {
       "version": "1.0.0",
@@ -31,13 +31,13 @@
       "bigFile": true
     },
     "ai-memory-suite-patch": {
-      "version": "1.1.6",
+      "version": "1.1.7",
       "displayName": "AI 记忆库更新补丁",
       "description": "给已装离线版的人打补丁，自动备份可回滚。",
-      "archive": "ai-memory-suite-patch-v1.1.6.zip",
+      "archive": "ai-memory-suite-patch-v1.1.7.zip",
       "entry": "一键更新.bat",
       "appliesTo": "ai-memory-suite-offline >= 1.0.0",
-      "changelog": "1.1.6 带上控制台重复渲染修复与热重载防切库"
+      "changelog": "1.1.7 带上分层衰减与审计防篡改"
     },
     "astrbot-plugin-qq-memory": {
       "version": "1.0.2",
@@ -69,12 +69,20 @@
       "entry": "在 WorkBuddy 插件市场里安装"
     },
     "qw-bridge": {
-      "version": "1.0.4",
+      "version": "1.0.6",
       "displayName": "千问办公 × DSH 桥",
       "description": "让千问办公走 DSH 的 provider，含识图插件。",
-      "archive": "qw-bridge-v1.0.4.zip",
+      "archive": "qw-bridge-1.0.6.zip",
       "entry": "1-安装.bat",
-      "changelog": "1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
+      "changelog": "1.0.6 包内新增《使用文档.md》（面向使用者的安装/握手/选模型/排障/卸载）；1.0.5 修复分发包内含本机绝对路径：守护入口改为 qw-guard.vbs.template，安装时按目标机的 node 与目录生成；1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
+    },
+    "wb-bridge": {
+      "version": "1.0.1",
+      "displayName": "WorkBuddy × DSH 桥",
+      "description": "让 DSH 直接用 WorkBuddy 的模型额度（127.0.0.1:18666），含登录态捕获、provider 写入与守护。",
+      "archive": "wb-bridge-1.0.1.zip",
+      "entry": "1-安装.bat",
+      "changelog": "1.0.1 包内新增《使用文档.md》；1.0.0 首个一键安装包：探测 Node/WorkBuddy、写 workbuddy provider（15 模型）、注册开机自启与 3 分钟守护、附诊断与刷新登录态"
     },
     "qq-memory-autostart": {
       "version": "1.0.3",
@@ -152,14 +160,14 @@
       "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
     },
     "ai-memory-allinone": {
-      "version": "1.3.6",
+      "version": "1.3.7",
       "displayName": "全量一键包",
       "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-      "archive": "ai-memory-allinone-v1.3.6.zip",
+      "archive": "ai-memory-allinone-v1.3.7.zip",
       "entry": "一键安装.bat",
       "appliesTo": "Windows + DSH desktop",
       "contains": [
-        "ai-memory-suite 1.1.5",
+        "ai-memory-suite 1.1.6",
         "dsh-agent-plugins 1.1.2",
         "qw-bridge 1.0.4",
         "dsh-workbuddy-bridge 1.0.0",
@@ -167,7 +175,7 @@
         "workbuddy-memory-native 1.0.0",
         "qq-memory-autostart 1.0.3"
       ],
-      "changelog": "1.3.6 热重载加数据库路径保护：重启记忆服务前先从 /health 取当前库，用 UNIFIED_MEMORY_DB 钉死，重启后核对，防止解析错脚本路径时连到空库（就是「记忆全没了」）；控制台搜索结果不再重复显示；1.3.5 一键包自带热重载"
+      "changelog": "1.3.7 记忆库接入分层衰减（合并 PAMI 设计）：L0-L4 各层独立半衰期、从最近一次被命中起算、重复强调有保底、AI 推断不许高重要度、审计表只追加；1.3.6 修热重载切库与控制台重复渲染"
     },
     "dsh-persona-profile": {
       "version": "1.0.0",
