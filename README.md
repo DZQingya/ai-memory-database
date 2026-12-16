@@ -10,14 +10,14 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.10.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.10.zip) | 1.3.10 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.11.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.11.zip) | 1.3.11 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.9.zip) | 1.1.2 | 4.9 MB |
-| **DSH 插件** | [dsh-agent-plugins-v1.1.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.3.zip) | 1.1.2 | 266 KB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.10.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.10.zip) | 1.1.2 | 4.9 MB |
+| **DSH 插件** | [dsh-agent-plugins-v1.1.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.4.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
 ### 按需
@@ -28,13 +28,14 @@
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.0.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.3.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.10.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.10.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.4.zip) | 1.0.2 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.11.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.11.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-17）
 
+- **1.3.11（本次）**：闸门扩到包内全部可对照文件后抓到两处真实漂移——QQ 插件 README 是旧版、dsh-memory-native 的 `cordis.patch.yml` 还是 `intervalSec=120 / relevantCount=3` 的旧默认。已全量刷新，并把 `memory_watchdog.py` 补进套件。
 - **1.3.9（本次）**：修构建回退。上一版 suite/patch/allinone 里混进了旧组件（suite 里的 QQ 插件缺 8766 鉴权加固、patch 里的 dsh-memory-native 是 12-14 的版本），已加构建闸门：包内关键文件必须与源码逐字节一致，否则构建直接中止。
 - **1.3.8（本次）**：修分层口径（decision 归 L1 不再 30 天过时、L0 补 tags 判定）、AI 推断的重复加成封顶、8765 加 Host 校验、8766 去掉 `ACAO: *` 并校验来源，堵住「任意网页跨域停掉记忆服务」的洞。
 - **1.3.7 / 套件 1.1.6（本次）**：记忆库接入**分层衰减**（合并 PAMI 设计）。L0 身份(3650天) / L1 长期(365) / L2 项目(30) / L3 事件(730) / L4 原文(3650) 各用不同半衰期；衰减从「最后一次被检索命中」起算，常被回忆的记忆保持新鲜；importance≥0.8 保底 0.6、≥0.6 保底 0.3；pinned 与 L0 永不衰减；只影响排序，不删数据。新增 `assertion` 区分用户陈述/AI 推断/外部事实，AI 推断的重要度封顶 0.55；审计表加触发器禁止 UPDATE/DELETE。

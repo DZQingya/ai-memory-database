@@ -1,0 +1,7 @@
+
+# 本机构建闸门：含本机源码路径，不发布
+_build_guard.py
+_release*.py
+_build_guard.cache
+__pycache__/
+*.pyc
