@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.11.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.11.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.12.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.12.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.5.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.12.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.12.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.13.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.13.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-17）
 
+- **1.1.12（本次）**：类脑记忆系统。记忆现在按**激活度**分五个脑区（工作/短期/长期/深层/核心），久不使用的逐层下沉、被提取时逐层回升；情绪强的记忆衰减更慢（杏仁核）；同会话的记忆串成序列（海马体支架）；提取后有 5 分钟再巩固窗口。遗忘按编码/保留/提取三环节记录。新增 `GET /v1/brain`、`POST /v1/consolidate`、`POST /v1/recall`。
 - **1.3.13（本次）**：修两个功能问题。① `/health` 现在返回 `active_memories` 与 `db_suspicious`——12-14 那次指到空库时它一路 `ok: true`，用户以为数据全没了；② `GET /v1/search` 不再刷新 `last_access`，改显式 `POST /v1/touch`，否则「检索偏好高分项 → 高分项永不过期」会把分层衰减架空。③ `/restart-memory` 用 `UNIFIED_MEMORY_DB` 钉死库路径并重启后核对。
 - **1.3.11（本次）**：闸门扩到包内全部可对照文件后抓到两处真实漂移——QQ 插件 README 是旧版、dsh-memory-native 的 `cordis.patch.yml` 还是 `intervalSec=120 / relevantCount=3` 的旧默认。已全量刷新，并把 `memory_watchdog.py` 补进套件。
 - **1.3.9（本次）**：修构建回退。上一版 suite/patch/allinone 里混进了旧组件（suite 里的 QQ 插件缺 8766 鉴权加固、patch 里的 dsh-memory-native 是 12-14 的版本），已加构建闸门：包内关键文件必须与源码逐字节一致，否则构建直接中止。
