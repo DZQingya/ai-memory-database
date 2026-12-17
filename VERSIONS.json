@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.3",
-      "archive": "memory-desktop-setup-0.5.3.exe",
-      "sha256": "A2BF502A6C81C6C6076B4E1A9B314FC4B881AFC1DF3186B015362B03B15D07C3",
-      "size": 1197451,
+      "version": "0.5.4",
+      "archive": "memory-desktop-setup-0.5.4.exe",
+      "sha256": "58EF26C7FB3FEA3E0146882F26AC31A77473473207C5C5904784B45E9C261509",
+      "size": 1197303,
       "optional": true,
-      "changelog": "桌面端 0.5.3：复核两个小 nit——2D 关系图渲染时清掉 __brainRebuild（避免 #q 错调已卸载星云的旧闭包）；图例只列录屏的 6 个 kind（事实/偏好/决定/进行中/事件/笔记），左边筛选里仍保留全部 11 个"
+      "changelog": "桌面端 0.5.4：2D 关系图切到独立 mode=graph2d（#q 搜索不再误调 renderBrain 跳回 3D 星云），load() 认 graph2d；其余同 0.5.3"
     }
   }
 }
