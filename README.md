@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.19.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.20.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.20.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.5.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.20.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.20.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.21.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.21.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-17）
 
+- **1.1.20（本次）**：类脑 v4.7。naive 时间戳是**本地时间**（+08:00）不是 UTC，`_event_ts`/`_parse_iso_any` 的 naive 补本地时区；原时区测试没有区分力（三种实现都过），换成两条能分别抓「naive=UTC」与「字符串排序」的测试。
 - **1.1.19（本次）**：类脑 v4.6。`timeline.total` 改用三表 `COUNT(*)` 相加（此前取 LIMIT 后 len，单层超 limit 会少报）；时间线排序改为解析时间戳（库里混着 naive 与 +08:00，字符串排序会错序）；补两条测试。
 - **1.1.18（本次）**：类脑 v4.5。新增 `GET /v1/memories/{id}/timeline?limit=N`（**只读**）——合并 `memory_access` 事件、`memory_events` 审计、`memory_revisions` 文本修订三类账本，按时间倒序返回；不写库、不动 `last_access/access_count`；已删除记忆仍可看（审计），未知 id 404，limit 上限 500。
 - **1.1.17（本次）**：类脑 v4.4。删掉重复的 `_negation_present`（旧版覆盖新版，英文否定漏检 +「不得不」误报）；`TOUCH_KINDS` 抽常量、测试改真测；`/health` 加 `access_events` 计数（证明埋点是否真在跑）；`update()` 用 sanitize 后的文本比较；`build_context` WM 候选按 agent 过滤。
