@@ -7,7 +7,7 @@
     "MINOR": "新增功能，向后兼容",
     "PATCH": "修 bug，行为不变"
   },
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "components": {
     "ai-memory-suite": {
       "version": "1.1.28",
@@ -234,12 +234,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.1.0",
-      "archive": "memory-desktop-setup-0.1.0.exe",
-      "sha256": "DF318FA6B97A4D3F1879011A7830A085B695B9808DEE32DE00DCE859F9ECA9EA",
-      "size": 1184651,
+      "version": "0.2.0",
+      "archive": "memory-desktop-setup-0.2.0.exe",
+      "sha256": "523375DF29E50F9370D3F7FD2AB8398EE2E68919802627D6A8E5F0CDD9377131",
+      "size": 1192593,
       "optional": true,
-      "changelog": "桌面端（可选）：记忆浏览/脑区视图/图谱，卡片行内三按钮——有用→confirm、纠正→行内编辑+PATCH（留旧版）、没用→dismiss；修正：编辑用全文而不是渲染的前 260 字（此前保存会把长记忆截断）"
+      "changelog": "桌面端 0.2.0：前端换成完整控制台（dashboard.html）——恢复交并集/标签三态检索、AI 关键词检索、管理页、事件排序与分类、标签面板；图谱节点放大（3.2+imp*5.5 → 5.5+imp*8）；保留卡片行内三按钮（有用/纠正/没用）；API 固定 127.0.0.1:8765、管理接口固定 8766"
     }
   }
 }
