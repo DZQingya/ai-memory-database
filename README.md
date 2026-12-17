@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.29.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.29.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.30.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.30.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,7 +29,7 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.6.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.6.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.30.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.30.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.31.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.31.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -53,13 +53,13 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
 
-- [memory-desktop-setup-0.5.0.exe](memory-desktop-setup-0.5.0.exe) —— 0.1.0 的脑区视图与 3D 星云 + dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类；卡片行内三按钮（有用 / 纠正 / 没用）。
+- [memory-desktop-setup-0.5.1.exe](memory-desktop-setup-0.5.1.exe) —— 0.1.0 的脑区视图与 3D 星云 + dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类；卡片行内三按钮（有用 / 纠正 / 没用）。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
 ### 本次更新（2026-12-17）
 
 - **1.1.29（本次）**：`astrbot_plugin_qq_memory` 1.0.3——8766 管理接口的 CORS 白名单加 `http://tauri.localhost` / `https://tauri.localhost`（桌面端管理页此前 403）；同步运行时版的两个修复到发布源；`contains` 对齐 1.0.3。
-- **1.1.28（本次）**：修 `memory-desktop`「纠正」会**截断长记忆**的 bug（此前编辑只拿到渲染的前 260 字，保存就把线上文本截成 260 字）；测试库改用 SQLite `backup` API（`shutil.copy` 复制 WAL 库会得到不一致快照，导致偶发 TypeError）；`memory-desktop-setup-0.5.0.exe` 作为**独立可选组件**进发布。
+- **1.1.28（本次）**：修 `memory-desktop`「纠正」会**截断长记忆**的 bug（此前编辑只拿到渲染的前 260 字，保存就把线上文本截成 260 字）；测试库改用 SQLite `backup` API（`shutil.copy` 复制 WAL 库会得到不一致快照，导致偶发 TypeError）；`memory-desktop-setup-0.5.1.exe` 作为**独立可选组件**进发布。
 - **1.1.27（本次）**：`activation_report` 加 `--since` 与 M4/M5；`memory-desktop` 加行内三按钮（有用/纠正/没用），全部带 `context_id=desktop`。
 - **1.1.26（本次）**：feedback 基础。新增 `dismiss`（没用）kind——权重 0、与 inject 一样排除出激活度，只做指标不做负向排序；inject 的 weight 改为存「注入时该条的 act」（报告可按 act 分桶校准）；`activation_report` 成熟度比较改用 UTC。
 - **1.1.25（本次）**：修 `activation_report.py` 统计口径——分子分母统一按**记忆**计（此前分子按 inject 事件累加、分母按记忆，能算出 300%），只统计已满 N 小时的成熟样本。
