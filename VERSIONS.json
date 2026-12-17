@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.5",
-      "archive": "memory-desktop-setup-0.5.5.exe",
-      "sha256": "4A88B8AB0FBE815C56A3CA6A1055A94F397042B1145EAD88D7E9A2F42A0219A1",
-      "size": 1197494,
+      "version": "0.5.6",
+      "archive": "memory-desktop-setup-0.5.6.exe",
+      "sha256": "3FF549CDBC062E5076D0315A9F55A937CDABFACC86B6CFE7894FBA6220C4BE0D",
+      "size": 1196977,
       "optional": true,
-      "changelog": "桌面端 0.5.5：2D 关系图空白修复——renderBrain 拿到 graphData 后写回 state.graph（0.5.1 加 2D 开关后 state.graph 一直是 null，renderGraph 的 if(!data) return 导致空图）；graph2d 模式保留 dashboard 左侧栏做筛选（isFull 不含 graph2d）"
+      "changelog": "桌面端 0.5.6：2D 侧栏筛选生效——load() 的 graph2d 分支改为带 domain/project/kind/tags 重新拉 /v1/graph（原 if(false) 里的带筛选 fetch 接回来），点侧栏筛选 2D 图会真筛；顺带清掉 graph2d 那个只 renderGraph() 不 fetch 的空分支"
     }
   }
 }
