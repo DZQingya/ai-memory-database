@@ -53,13 +53,13 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
 
-- [memory-desktop-setup-0.5.1.exe](memory-desktop-setup-0.5.1.exe) —— 0.1.0 的脑区视图与 3D 星云 + dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类；卡片行内三按钮（有用 / 纠正 / 没用）。
+- [memory-desktop-setup-0.5.2.exe](memory-desktop-setup-0.5.2.exe) —— 0.1.0 的脑区视图与 3D 星云 + dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类；卡片行内三按钮（有用 / 纠正 / 没用）。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
 ### 本次更新（2026-12-17）
 
 - **1.1.29（本次）**：`astrbot_plugin_qq_memory` 1.0.3——8766 管理接口的 CORS 白名单加 `http://tauri.localhost` / `https://tauri.localhost`（桌面端管理页此前 403）；同步运行时版的两个修复到发布源；`contains` 对齐 1.0.3。
-- **1.1.28（本次）**：修 `memory-desktop`「纠正」会**截断长记忆**的 bug（此前编辑只拿到渲染的前 260 字，保存就把线上文本截成 260 字）；测试库改用 SQLite `backup` API（`shutil.copy` 复制 WAL 库会得到不一致快照，导致偶发 TypeError）；`memory-desktop-setup-0.5.1.exe` 作为**独立可选组件**进发布。
+- **1.1.28（本次）**：修 `memory-desktop`「纠正」会**截断长记忆**的 bug（此前编辑只拿到渲染的前 260 字，保存就把线上文本截成 260 字）；测试库改用 SQLite `backup` API（`shutil.copy` 复制 WAL 库会得到不一致快照，导致偶发 TypeError）；`memory-desktop-setup-0.5.2.exe` 作为**独立可选组件**进发布。
 - **1.1.27（本次）**：`activation_report` 加 `--since` 与 M4/M5；`memory-desktop` 加行内三按钮（有用/纠正/没用），全部带 `context_id=desktop`。
 - **1.1.26（本次）**：feedback 基础。新增 `dismiss`（没用）kind——权重 0、与 inject 一样排除出激活度，只做指标不做负向排序；inject 的 weight 改为存「注入时该条的 act」（报告可按 act 分桶校准）；`activation_report` 成熟度比较改用 UTC。
 - **1.1.25（本次）**：修 `activation_report.py` 统计口径——分子分母统一按**记忆**计（此前分子按 inject 事件累加、分母按记忆，能算出 300%），只统计已满 N 小时的成熟样本。

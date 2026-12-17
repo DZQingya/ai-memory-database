@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.1",
-      "archive": "memory-desktop-setup-0.5.1.exe",
-      "sha256": "428D8A15F6A930863FE0B1723EE5EB958C92362ED80D1D0890D1B8F0F249D8A4",
-      "size": 1197851,
+      "version": "0.5.2",
+      "archive": "memory-desktop-setup-0.5.2.exe",
+      "sha256": "D644787684EEABD0AEB8C82510D764892517A88B4A4B9B677607C488B58804CE",
+      "size": 1197245,
       "optional": true,
-      "changelog": "桌面端 0.5.1：复核四硬问题——/v1/graph 加 region/layer（筛选不再全空）、KIND_COLOR 补全 11 个 + 图例/节点色按 kind、搜索接 filtered() 实时过滤星云、graph limit 5000 + total 用 node_count（不再 2000 截断）、顶栏品牌「统一 AI 记忆库」+「N 条·向量正常」、2D 关系图切换按钮、KIND_LABEL 统一（task=进行中, note=笔记）"
+      "changelog": "桌面端 0.5.2：复核发现 renderBrain/renderGraph 仍在请求 limit=2000（上次说改 5000 其实没落盘）→ 改真 5000；30 条过期差额：graph 过滤过期(2549)、health 计入(2579) → 脑区侧栏显示「2549 条 · 另有 30 已过期」；搜索清空 bug（先赋值再判断导致永远 false）→ 先存旧值；搜索改本地 buildNodes 不重拉 graph"
     }
   }
 }
