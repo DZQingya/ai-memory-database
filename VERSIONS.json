@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.4",
-      "archive": "memory-desktop-setup-0.5.4.exe",
-      "sha256": "58EF26C7FB3FEA3E0146882F26AC31A77473473207C5C5904784B45E9C261509",
-      "size": 1197303,
+      "version": "0.5.5",
+      "archive": "memory-desktop-setup-0.5.5.exe",
+      "sha256": "4A88B8AB0FBE815C56A3CA6A1055A94F397042B1145EAD88D7E9A2F42A0219A1",
+      "size": 1197494,
       "optional": true,
-      "changelog": "桌面端 0.5.4：2D 关系图切到独立 mode=graph2d（#q 搜索不再误调 renderBrain 跳回 3D 星云），load() 认 graph2d；其余同 0.5.3"
+      "changelog": "桌面端 0.5.5：2D 关系图空白修复——renderBrain 拿到 graphData 后写回 state.graph（0.5.1 加 2D 开关后 state.graph 一直是 null，renderGraph 的 if(!data) return 导致空图）；graph2d 模式保留 dashboard 左侧栏做筛选（isFull 不含 graph2d）"
     }
   }
 }
