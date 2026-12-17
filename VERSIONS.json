@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.3.1",
-      "archive": "memory-desktop-setup-0.3.1.exe",
-      "sha256": "EADF1D6127A73C0A73B52150D13D570D5C9BC6A38CC6BC520CE55CE1799C961F",
-      "size": 1194074,
+      "version": "0.4.0",
+      "archive": "memory-desktop-setup-0.4.0.exe",
+      "sha256": "712DCAE38A4C4B942B1586E093864D296F9D62FE75372163057C733719A1138C",
+      "size": 1195816,
       "optional": true,
-      "changelog": "桌面端 0.3.1：修复核发现的三处星云集成 bug——点击用 graph 节点本身（此前 506 个只存在于 graph 的节点点不中）、openDetail 取全文（graph 节点 text 被 _clip 120 字）、nodes.slice().sort 不再原地改共享数组、关系图 loop 加 isConnected（切星云后旧 RAF 停止）、星云 resize 改 ResizeObserver 并在离开时清理全局监听、脑区 count 优先 info.count、星云限 800 节点（每帧 radialGradient 太重）"
+      "changelog": "桌面端 0.4.0：脑区改用朋友界面——全屏 3D 星云 + 左侧四组筛选（脑区/层级/域/类型）+ 右上图例 + 点击节点右侧详情（参考 PixPin 录屏）；保留 dashboard 的特有功能（交并集/标签三态检索、AI 与关键词检索、管理页、排序分类、标签面板）；节点三处放大（脑区星云 9+imp*11、图谱星云 10+imp*12、2D 8+imp*10）"
     }
   }
 }
