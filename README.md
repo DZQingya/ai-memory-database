@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.17.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.17.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.18.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.18.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.5.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.18.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.18.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.19.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-17）
 
+- **1.1.18（本次）**：类脑 v4.5。新增 `GET /v1/memories/{id}/timeline?limit=N`（**只读**）——合并 `memory_access` 事件、`memory_events` 审计、`memory_revisions` 文本修订三类账本，按时间倒序返回；不写库、不动 `last_access/access_count`；已删除记忆仍可看（审计），未知 id 404，limit 上限 500。
 - **1.1.17（本次）**：类脑 v4.4。删掉重复的 `_negation_present`（旧版覆盖新版，英文否定漏检 +「不得不」误报）；`TOUCH_KINDS` 抽常量、测试改真测；`/health` 加 `access_events` 计数（证明埋点是否真在跑）；`update()` 用 sanitize 后的文本比较；`build_context` WM 候选按 agent 过滤。
 - **1.1.16（本次）**：类脑 v4.3。**inject 不再计入激活度**（高频注入会自激：12h 72 次就顶满）；**否定词表去单字**（「非常/别人」曾被误判成否定 → 假冲突）；**取消语义自动合并**（余弦 0.92 会吞掉追加信息，如「端口 8765，负责人小明」），只保留 normalized 完全相等的去重；**build_context 候选集补 WM/pinned**（此前只拉 recent(80)，老而常 recall 的永远进不了上下文）；update 空改动不记 correct；`memory-desktop` 点开记忆改回 `kind=recall`。
 - **1.1.15（本次）**：类脑 v4.2。**search 接激活度**（`score × (0.85+0.15·act)`，faded 永不排除）；**recall 1 小时去重**（同一 item 1h 内最多 1 条事件，防刷）；**DSH 插件注入埋点**——注入后调 `POST /v1/touch {kind:'inject'}`，此前从不调用导致 `memory_access` 全是 write、inject 永远为 0。
