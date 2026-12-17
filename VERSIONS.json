@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.3.0",
-      "archive": "memory-desktop-setup-0.3.0.exe",
-      "sha256": "0C1B2B1BC76F9ED919C3AEE1DBE4D020E2AD89F101A12EB6D41201CE597D9CDA",
-      "size": 1194481,
+      "version": "0.3.1",
+      "archive": "memory-desktop-setup-0.3.1.exe",
+      "sha256": "EADF1D6127A73C0A73B52150D13D570D5C9BC6A38CC6BC520CE55CE1799C961F",
+      "size": 1194074,
       "optional": true,
-      "changelog": "桌面端 0.3.0：0.1.0 与 dashboard 结合——保留 0.1.0 的脑区视图（WM/STM/LTM/REMOTE/CORE）与 3D 星云图谱（球面布局/透视投影/自转/光晕，节点 7+imp*10）；同时保留 dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类、标签面板；node 半径与星云都放大；保留行内三按钮（有用/纠正/没用，编辑用全文）"
+      "changelog": "桌面端 0.3.1：修复核发现的三处星云集成 bug——点击用 graph 节点本身（此前 506 个只存在于 graph 的节点点不中）、openDetail 取全文（graph 节点 text 被 _clip 120 字）、nodes.slice().sort 不再原地改共享数组、关系图 loop 加 isConnected（切星云后旧 RAF 停止）、星云 resize 改 ResizeObserver 并在离开时清理全局监听、脑区 count 优先 info.count、星云限 800 节点（每帧 radialGradient 太重）"
     }
   }
 }
