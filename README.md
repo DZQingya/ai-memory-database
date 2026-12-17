@@ -33,6 +33,22 @@
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
+## 分析注入效果（可选）
+
+装完套件后可以跑只读分析，看「注入有没有用」：
+
+```
+python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
+```
+
+- `--hours`：观察窗口（注入后多久内算命中），默认 24。
+- `--since`：**必填才准**。v4.13 之前 inject 事件的 `weight` 是固定 0.15（哨兵），
+  之后才改成「注入时刻的激活度」；不排除会把低 act 桶的命中率算歪。
+  这个值填**升级到 v4.13 的时刻**（本机是 `2026-12-17T15:55:00+08:00`）。
+- 指标：M1 注入后被打开、M2 注入后被纠正/重复、M4 注入后被确认（有用）、M5 注入后被标没用。
+  口径统一为「按记忆、只算已满窗口的成熟样本」，命中率不会超过 100%。
+- M1 有选择偏差（只有被注入过的才可能被打开）；样本 < 100 条时不要据此调阈值。
+
 ## 桌面端（可选）
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
