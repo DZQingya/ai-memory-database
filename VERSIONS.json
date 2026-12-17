@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.6",
-      "archive": "memory-desktop-setup-0.5.6.exe",
-      "sha256": "3FF549CDBC062E5076D0315A9F55A937CDABFACC86B6CFE7894FBA6220C4BE0D",
-      "size": 1196977,
+      "version": "0.5.7",
+      "archive": "memory-desktop-setup-0.5.7.exe",
+      "sha256": "9661D13F7A33235D81D9E96AF4D75C64CE101BD04FE2F2D4FFB1155C29B5EC6E",
+      "size": 1198342,
       "optional": true,
-      "changelog": "桌面端 0.5.6：2D 侧栏筛选生效——load() 的 graph2d 分支改为带 domain/project/kind/tags 重新拉 /v1/graph（原 if(false) 里的带筛选 fetch 接回来），点侧栏筛选 2D 图会真筛；顺带清掉 graph2d 那个只 renderGraph() 不 fetch 的空分支"
+      "changelog": "桌面端 0.5.7：btn-graph2d 改为 state.mode=graph2d; load()——走带筛选的 graph2d 分支，避免从记忆页带筛选切 2D 时「filter bar 显示 AI 但图是全量」的初始不一致"
     }
   }
 }
