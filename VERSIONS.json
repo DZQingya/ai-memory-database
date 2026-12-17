@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.4.0",
-      "archive": "memory-desktop-setup-0.4.0.exe",
-      "sha256": "712DCAE38A4C4B942B1586E093864D296F9D62FE75372163057C733719A1138C",
-      "size": 1195816,
+      "version": "0.5.0",
+      "archive": "memory-desktop-setup-0.5.0.exe",
+      "sha256": "C02FBA9283E0CFDD5AC0AE0B6545A5762EAC203F7980F1D3F7F751B5C1328CA8",
+      "size": 1196241,
       "optional": true,
-      "changelog": "桌面端 0.4.0：脑区改用朋友界面——全屏 3D 星云 + 左侧四组筛选（脑区/层级/域/类型）+ 右上图例 + 点击节点右侧详情（参考 PixPin 录屏）；保留 dashboard 的特有功能（交并集/标签三态检索、AI 与关键词检索、管理页、排序分类、标签面板）；节点三处放大（脑区星云 9+imp*11、图谱星云 10+imp*12、2D 8+imp*10）"
+      "changelog": "桌面端 0.5.0：按朋友录屏（PixPin 74 秒）重做——顶栏=记忆/图谱/刷新/写一条；图谱=全屏 3D 星云（/v1/graph 的 nodes+links，画连线，zoom>1.5 出标签，限 800 节点）；删掉独立「脑区」tab（星云的四组筛选=脑区/层级/域/类型直接在图谱页）；星云颜色/图例改按 kind；详情补层级/来源(assertion)/强调次数/被用到/最后命中/Agent/ID，标题用 layer；保留 dashboard 特有功能（交并集、AI 搜索、标签、排序、管理）"
     }
   }
 }
