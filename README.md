@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.24.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.24.zip) | 1.1.2 | 4.9 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.25.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.25.zip) | 1.1.2 | 4.9 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,12 +29,13 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.5.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.25.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.25.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.26.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.26.zip) | 1.1.3 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
 ### 本次更新（2026-12-17）
 
+- **1.1.25（本次）**：修 `activation_report.py` 统计口径——分子分母统一按**记忆**计（此前分子按 inject 事件累加、分母按记忆，能算出 300%），只统计已满 N 小时的成熟样本。
 - **1.1.24（本次）**：新增 `tools/activation_report.py`（**只读**）。统计 M1（注入后 24h 内被打开）与 M2（注入后被纠正/重复），**按注入次数分桶**报命中率——M1 有选择偏差，单一比值会随注入量漂移，分桶才可比。
 - **1.1.23（本次）**：类脑 v4.10。修 dedupe 窗口的**时区比较 bug**：cutoff 是 UTC、库里 `at` 是本地 +08:00，字符串比较把「2 小时前」误判成窗口内——inject 被过度压掉、recall 同一天第二次不记；两处改成 `datetime(at) >= datetime(?)`；`/v1/touch` 的 recall 也走 60 分钟去重；补两条陈旧事件回归测试。
 - **1.1.22（本次）**：类脑 v4.9。**inject 去重**：插件只对「本轮新进入上下文」的条目记 inject、brief 只在内容变化时记；服务端 `/v1/touch` 对 inject 用 30 分钟窗口兜底（此前约 22 条/分钟，一年会涨到几百万行）；**插件探活**：`/health` 失败时限频 warn（不写进 system prompt）；`touch` 带 `context_id`；WAL checkpoint 回收。
