@@ -234,12 +234,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.2.0",
-      "archive": "memory-desktop-setup-0.2.0.exe",
-      "sha256": "523375DF29E50F9370D3F7FD2AB8398EE2E68919802627D6A8E5F0CDD9377131",
-      "size": 1192593,
+      "version": "0.3.0",
+      "archive": "memory-desktop-setup-0.3.0.exe",
+      "sha256": "0C1B2B1BC76F9ED919C3AEE1DBE4D020E2AD89F101A12EB6D41201CE597D9CDA",
+      "size": 1194481,
       "optional": true,
-      "changelog": "桌面端 0.2.0：前端换成完整控制台（dashboard.html）——恢复交并集/标签三态检索、AI 关键词检索、管理页、事件排序与分类、标签面板；图谱节点放大（3.2+imp*5.5 → 5.5+imp*8）；保留卡片行内三按钮（有用/纠正/没用）；API 固定 127.0.0.1:8765、管理接口固定 8766"
+      "changelog": "桌面端 0.3.0：0.1.0 与 dashboard 结合——保留 0.1.0 的脑区视图（WM/STM/LTM/REMOTE/CORE）与 3D 星云图谱（球面布局/透视投影/自转/光晕，节点 7+imp*10）；同时保留 dashboard 的交并集/标签三态检索、AI 与关键词检索、管理页、排序分类、标签面板；node 半径与星云都放大；保留行内三按钮（有用/纠正/没用，编辑用全文）"
     }
   }
 }
