@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.8",
-      "archive": "memory-desktop-setup-0.5.8.exe",
-      "sha256": "588EA2F6EF39BF5DEF2324B66BC2DFE00F7FDF37DC561CC584AA4C9D65E12511",
-      "size": 1202477,
+      "version": "0.5.9",
+      "archive": "memory-desktop-setup-0.5.9.exe",
+      "sha256": "8C10DC64A6FB9278EF82378E95E8DE37FD8931B0033D9F14394C7C28C4D93405",
+      "size": 1204350,
       "optional": true,
-      "changelog": "桌面端 0.5.8：脑图升级为全息 3D——单套相机 yaw/pitch/dist/focus（dist 34~1800、近平面 12）；点击节点镜头聚焦（节点居中放大至约 2.75x，画面中心按详情抽屉左移）、关联 links ∪ /links 高亮（只算可见邻居，邻居沿径向展开 96px，选中边能量流，其余节点变暗）；TARGET LOCK 目标卡与详情都取 /v1/memories/{id} 全文；全息经纬网格球、扫描线/扫描带、四角 HUD、NODES/LINKS 计数显示 绘制/总数；滚轮可穿过球壳进入内部，点空白或 Esc 回全景；2D 的『全息图』按钮切回新脑图（旧 renderNebula 删除）；修点击节点详情抽屉不打开（LAYER_LABEL 原为 renderBrain 内局部 const，点节点时 ReferenceError）"
+      "changelog": "桌面端 0.5.9（复核 0.5.8 三项修复）：①节点半径恢复 9+importance*11（0.5.8 误缩到 5+7*importance），亮核改为 rr*0.5 类型色+白高光，球面/聚焦时都不再偏小；②点节点聚焦新增『星群展开』——把可见一阶邻居按 neighbor−selected 的投影方向（聚焦时冻结视角）围到目标四周成环，标签沿径向外摆，目标+邻居+关联亮边全在视野内（058_focus 只有 1 条边的问题）；邻居 >14 个只给最重要的 6 个显标签；目标卡显示『关联 N（可见 M）』；③focusNode/resetView/buildNodes 统一走 recomputeLinks()：换选中节点或回全景时把上一个目标的 /links 补边从 links 里清掉，不再污染邻居高亮与 HUD LINKS 计数。其余同 0.5.8（全息 HUD/网格球/扫描线、滚轮可进内部、详情与目标卡全文、2D『全息图』回 brain、LAYER_LABEL 修复）。"
     }
   }
 }
