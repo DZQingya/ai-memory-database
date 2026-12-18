@@ -236,12 +236,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.7",
-      "archive": "memory-desktop-setup-0.5.7.exe",
-      "sha256": "9661D13F7A33235D81D9E96AF4D75C64CE101BD04FE2F2D4FFB1155C29B5EC6E",
-      "size": 1198342,
+      "version": "0.5.8",
+      "archive": "memory-desktop-setup-0.5.8.exe",
+      "sha256": "588EA2F6EF39BF5DEF2324B66BC2DFE00F7FDF37DC561CC584AA4C9D65E12511",
+      "size": 1202477,
       "optional": true,
-      "changelog": "桌面端 0.5.7：btn-graph2d 改为 state.mode=graph2d; load()——走带筛选的 graph2d 分支，避免从记忆页带筛选切 2D 时「filter bar 显示 AI 但图是全量」的初始不一致"
+      "changelog": "桌面端 0.5.8：脑图升级为全息 3D——单套相机 yaw/pitch/dist/focus（dist 34~1800、近平面 12）；点击节点镜头聚焦（节点居中放大至约 2.75x，画面中心按详情抽屉左移）、关联 links ∪ /links 高亮（只算可见邻居，邻居沿径向展开 96px，选中边能量流，其余节点变暗）；TARGET LOCK 目标卡与详情都取 /v1/memories/{id} 全文；全息经纬网格球、扫描线/扫描带、四角 HUD、NODES/LINKS 计数显示 绘制/总数；滚轮可穿过球壳进入内部，点空白或 Esc 回全景；2D 的『全息图』按钮切回新脑图（旧 renderNebula 删除）；修点击节点详情抽屉不打开（LAYER_LABEL 原为 renderBrain 内局部 const，点节点时 ReferenceError）"
     }
   }
 }
