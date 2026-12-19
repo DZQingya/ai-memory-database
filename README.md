@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.31.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.31.zip) | 1.2.0 | 4.95 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.32.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.32.zip) | 1.2.1 | 4.95 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,7 +29,7 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.6.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.6.zip) | 1.0.2 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.32.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.32.zip) | 1.2.0 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.33.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.33.zip) | 1.2.1 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -58,6 +58,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-19）
 
+- **记忆服务 1.2.1 / 套件 1.1.32 / 补丁 1.1.33（本次收尾）**：修 `rebuild_links` 只按端点映射删除旧自动边、漏掉孤立 same_project 的问题；现在清理 `source/target NOT IN memories` 的孤儿边，`same_tag/same_project/bridge` 全为 0（`conflicts` 按设计保留）。
 - **记忆服务 1.2.0 / 套件 1.1.31 / 补丁 1.1.32（本次）**：类脑 v5。脑区改按功能职责（CORE/WM/丘脑中继 REMOTE/大脑皮层 LTM/STM）动态迁移；关联图去掉 same_tag/same_project 噪声边，改为语义互 top20 + 内容 n-gram 双证据，孤立节点有内容支持的兜底；检索加入中文 2/3-gram 词面、query 相关的邻居扩展闸门、region 过滤和小幅 durability 先验；`build_context` 纳入长期/核心/中继。实测 2812 条：WM 53 / STM 1522 / LTM 893（avg importance .781）/ REMOTE 133 / CORE 211；旧 9517 自动边 → 3113 条 similar，孤立 949。
 - **桌面端 0.5.15（本次）**：配合 v5，图谱/侧栏/目标卡把 REMOTE 改标「丘脑·中继 / 关联枢纽」，LTM 标为 durability 达标的大脑皮层；节点颜色、全量显示、贴脸缩放、关联聚焦不变。
 
