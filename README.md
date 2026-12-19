@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.34.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.34.zip) | 1.2.2 | 4.96 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.35.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.35.zip) | 1.2.2 | 4.96 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -28,8 +28,8 @@
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.7.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.7.zip) | 1.0.4 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.35.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.35.zip) | 1.2.2 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.8.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.8.zip) | 1.0.5 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.36.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.36.zip) | 1.2.2 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -58,6 +58,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-19）
 
+- **QQ 记忆桥 1.0.5 / 套件 1.1.35 / 补丁 1.1.36（本次小修）**：自动热切换默认最低显存占比 45%→75%，避免 6GB/8GB 显卡为了 14B 大量溢出到内存；12GB 空闲足够时仍可 14B。其余行为同 1.0.4。
 - **QQ 记忆桥 1.0.4 / 套件 1.1.34 / 补丁 1.1.35（本次）**：本地总结模型自动热切换。按当前空闲显存 + 可用内存，在 qwen2.5:3b / qwen2.5:7b-instruct / deepseek-r1:14b 中选最大能放下的模型；总结前选型并卸载其它生成模型，bge-m3 等 embedding 保留；后台每 60 秒巡检，资源变紧时卸载让路，不主动预加载；显存/内存余量、最低显存占比、候选列表均可配置。关闭 auto_switch_enabled 保持旧固定模型 + defer 行为。
 - **记忆服务 1.2.2 / 套件 1.1.33 / 补丁 1.1.34（本次收尾）**：补上 orphan 的最后闭环——`hard/soft forget` 先删节点关联，`rebuild_links` 插入后再清一次端点不存在的自动边；实测 MCP roundtrip 硬删后 orphan=0，`same_tag/same_project/bridge=0`，`conflicts` 保留。
 - **记忆服务 1.2.1 / 套件 1.1.32 / 补丁 1.1.33（本次收尾）**：修 `rebuild_links` 只按端点映射删除旧自动边、漏掉孤立 same_project 的问题；现在清理 `source/target NOT IN memories` 的孤儿边，`same_tag/same_project/bridge` 全为 0（`conflicts` 按设计保留）。
