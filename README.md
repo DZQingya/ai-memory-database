@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.44.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.44.zip) | 1.3.3 | 4.97 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.45.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.45.zip) | 1.3.4 | 4.98 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -28,8 +28,8 @@
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.14.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.14.zip) | 1.1.1 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.45.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.45.zip) | 1.3.3 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.15.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.15.zip) | 1.1.2 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.46.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.46.zip) | 1.3.4 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -58,7 +58,8 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-20）
 
-- **套件 1.1.44 / 补丁 1.1.45 / memory_service 1.3.3 / 插件 1.1.1（本次，2026-12-21）**：记忆质量修复。总结提示词要求自洽、补全指代、规范人称；分批总结带前文参考；每条记忆必须附**原文逐字 evidence**，插件核对引用确实出现在本批聊天里（对不上/没有证据直接丢弃），并保存 `subject`/`evidence`。服务端 chat 域二次校验：半句/无主语/悬空版本/悬空指代/主体不在正文/person 标签与正文不符/qq-memory 缺证据，一律 400。已修复 dangling_version 对“在千问办公用的是个人版”这类完整句子的误杀。存量确定性清理：51 条裸“我”规范化、142 条 person 标签清洗、1 条悬空软删除（备份 memory.db.bak-before-qualityfix-20261221-180524）。
+- **套件 1.1.45 / 补丁 1.1.46 / memory_service 1.3.4 / 插件 1.1.2（本次，2026-12-21）**：复核阻断修复。PATCH 也把「旧值+改动」合并后过 chat 质量闸门（text/tags/subject/evidence/domain 全校验；改 text 必须带新 evidence）；evidence 绑定说话人——必须带「昵称(QQ):」前缀且与 subject 对应（插件逐行核对发言人行），错主体/错说话人 400；「我们/咱们」不再被当裸“我”误改，修复存量 957ff5d4；distill_history 的 chat 决定改为「群里决定：」。旧 livingmemory 57 条裸“我”打 `legacy_ambiguous` 标签（不猜测、不删除）。
+- **套件 1.1.44 / 补丁 1.1.45 / memory_service 1.3.3 / 插件 1.1.1（上一版，2026-12-21）**：记忆质量修复。总结提示词要求自洽、补全指代、规范人称；分批总结带前文参考；每条记忆必须附**原文逐字 evidence**，插件核对引用确实出现在本批聊天里（对不上/没有证据直接丢弃），并保存 `subject`/`evidence`。服务端 chat 域二次校验：半句/无主语/悬空版本/悬空指代/主体不在正文/person 标签与正文不符/qq-memory 缺证据，一律 400。已修复 dangling_version 对“在千问办公用的是个人版”这类完整句子的误杀。存量确定性清理：51 条裸“我”规范化、142 条 person 标签清洗、1 条悬空软删除（备份 memory.db.bak-before-qualityfix-20261221-180524）。
 - **套件 1.1.42 / 补丁 1.1.43 / 插件 1.0.9（上一版）**：窄边修复——代次簿记只在 True→False（会话被移出监听）时递增，移除后重新加回不会误杀该会话在途总结；其余同下一行。
 - **套件 1.1.41 / 补丁 1.1.42 / 插件 1.0.8（上一版）**：修 1.0.7 新引入的“无关 targets 变更误丢正在总结会话”缺陷——代次改为按会话记录，只有该会话自身的监听状态变化才中止；@register 版本号对齐 1.0.8。其余同下一行。
 - **套件 1.1.40 / 补丁 1.1.41 / 插件 1.0.7（上一版）**：复核阻断修复。移除监听时正在进行的总结也会立即中止（每批/每条写入前校验 targets，并用 targets 代次号防止“移除又加回”的窗口）；meta 缺字段的遗留会话在补拉/总结/清理三处改为 fail-closed（直接清理，不再绕过白名单）。其余同下一行。
