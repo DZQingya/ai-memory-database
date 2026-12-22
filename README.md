@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.49.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.49.zip) | 1.3.5 | 4.98 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.50.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.50.zip) | 1.3.5 | 4.98 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -28,8 +28,8 @@
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.18.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.18.zip) | 1.1.5 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.50.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.50.zip) | 1.3.5 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.19.zip) | 1.1.6 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.51.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.51.zip) | 1.3.5 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -58,7 +58,8 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-20）
 
-- **套件 1.1.49 / 补丁 1.1.50 / 插件 1.1.5（本次，2026-12-23）**：总结改为走本地中转站（18700 → 千问桥 18667），桥和记忆库都不改。插件新增 `model.provider=relay`、`relay_base_url`、`relay_model`；中转站带 `/health` 自检、`/` 页面和 OpenAI 兼容 `/v1/chat/completions`，`memory-bridge-relay-v1.0.0.zip` 单独发布。实测 14 条消息经中转站总结出 4 条记忆，桥返回 200。
+- **套件 1.1.50 / 补丁 1.1.51 / 插件 1.1.6 / 中转站 1.0.1（本次，2026-12-23）**：记忆库客户端管理页新增「总结中转站」面板——显示中转站/上游是否正常、token 是否有效、累计请求、成功失败、平均耗时、最近请求和最近 5 条转发记录，带「测试中转站」按钮（走完整链路），5 秒自动刷新；中转站新增 /status、/logs、/test，统计与首页状态页；插件 1.1.6 修复总结连续失败 3 次会清空待处理消息丢消息的问题（改为保留消息、30 秒→300 秒退避重试）；中转站加了看门狗（15 秒探活、掉了自动拉起）与计划任务。
+- **套件 1.1.49 / 补丁 1.1.50 / 插件 1.1.5（上一版，2026-12-23）**：总结改为走本地中转站（18700 → 千问桥 18667），桥和记忆库都不改。插件新增 `model.provider=relay`、`relay_base_url`、`relay_model`；中转站带 `/health` 自检、`/` 页面和 OpenAI 兼容 `/v1/chat/completions`，`memory-bridge-relay-v1.0.1.zip` 单独发布。实测 14 条消息经中转站总结出 4 条记忆，桥返回 200。
 - **套件 1.1.48 / 补丁 1.1.49 / 插件 1.1.4（上一版，2026-12-22）**：QQ 人称归属修复——私聊里本人发言不再把用户昵称写成好友会话名（羊驼/浅笑心柔）；补拉历史自动补 self_id；按 transcript 发言人建立「昵称→昵称(QQ)」名册，正文和主语里的裸昵称/本人昵称统一改写为规范 QQ 称谓；提示词要求必须写全称，并说明不带人称的句子按行首发言人归属；状态接口在 AstrBot provider 模式下显示真实模型 `deepseek-flash`。存量：修复 394 条（项目归属 347、标签 388、正文 241、6 条按原文改正），备份 `namefix...`。
 - **套件 1.1.47 / 补丁 1.1.48 / 插件 1.1.3（上一版，2026-12-22）**：质量闸门不再丢弃——证据/主体核对不通过、写库失败或模型输出无法解析时，把原文+证据+整批 transcript 写入 `data/quarantine.jsonl` 待复核（`GET http://127.0.0.1:8766/quarantine?limit=50`），不丢数据；证据匹配支持同一发言人多条消息拼成的证据（按小段匹配到同一发言人）；模型写错 subject 但原文说话人可对齐时自动纠正；支持 AstrBot API provider（走 DeepSeek API，跳过本地显存门槛）。
 - **套件 1.1.46 / 补丁 1.1.47 / memory_service 1.3.5（上一版，2026-12-21）**：复核第二轮阻断——subject 为空但正文含「昵称(QQ)」时，按正文主体校验 evidence 说话人（原来 subject 空就不绑定，错证据能进）。旧合并条 76c8e095 软删。
