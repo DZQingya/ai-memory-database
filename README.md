@@ -53,7 +53,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
 
-- [memory-desktop-setup-0.5.15.exe](memory-desktop-setup-0.5.15.exe) —— 0.5.15 配合记忆服务 v5：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
+- [memory-desktop-setup-0.5.16.exe](memory-desktop-setup-0.5.16.exe) —— 0.5.15 配合记忆服务 v5：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
 ### 本次更新（2026-12-20）
