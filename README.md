@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.52.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.52.zip) | 1.3.5 | 4.98 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.53.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.53.zip) | 1.3.5 | 4.98 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
 | **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
 
@@ -29,7 +29,7 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.19.zip) | 1.1.6 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.53.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.53.zip) | 1.3.5 | 已装离线版打补丁，可回滚 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.54.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.54.zip) | 1.3.5 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -53,12 +53,13 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
 
-- [memory-desktop-setup-0.5.16.exe](memory-desktop-setup-0.5.16.exe) —— 0.5.15 配合记忆服务 v5：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
+- [memory-desktop-setup-0.5.17.exe](memory-desktop-setup-0.5.17.exe) —— 0.5.15 配合记忆服务 v5：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
 ### 本次更新（2026-12-20）
 
-- **套件 1.1.52 / 补丁 1.1.53 / 中转站 1.0.3（本次，2026-12-23）**：修「闪黑窗抢焦点」——删除每分钟执行 `.cmd` 的计划任务（每跑一次会拉起 cmd 控制台窗口）；看门狗改为 Node 脚本 `watchdog.mjs`，由 `watchdog-start.vbs` 通过 wscript 窗口样式 0 启动（全程无控制台窗口）；安装/更新脚本改为注册 `QQMemoryRelayWatch.vbs`（wscript 调 watchdog-start.vbs）。中转站包内移除 `watchdog.ps1`、`start-relay-hidden.cmd`。
+- **套件 1.1.53 / 补丁 1.1.54 / 桌面端 0.5.17（本次，2026-12-23）**：恢复 3D 全息脑图——0.5.16 把桌面端页面换成 dashboard.html 时把 `renderBrain` / `brain-canvas` / HOLO-BRAIN 3D 视图弄丢了；现在桌面端与网页控制台用同一份含 3D 脑图的页面（图谱 tab = HOLO-BRAIN 3D 脑区视图，2D 关系图退到 graph2d），管理页的总结中转站面板保留。
+- **套件 1.1.52 / 补丁 1.1.53 / 中转站 1.0.3（上一版，2026-12-23）**：修「闪黑窗抢焦点」——删除每分钟执行 `.cmd` 的计划任务（每跑一次会拉起 cmd 控制台窗口）；看门狗改为 Node 脚本 `watchdog.mjs`，由 `watchdog-start.vbs` 通过 wscript 窗口样式 0 启动（全程无控制台窗口）；安装/更新脚本改为注册 `QQMemoryRelayWatch.vbs`（wscript 调 watchdog-start.vbs）。中转站包内移除 `watchdog.ps1`、`start-relay-hidden.cmd`。
 - **套件 1.1.51 / 补丁 1.1.52 / 中转站 1.0.2（上一版，2026-12-23）**：中转站并入套件与补丁——套件 `relay/`、补丁 `files/kit/relay/`，安装/更新时自动复制到 `<安装目录>\relay` 与 `QQMemory\relay`，并注册看门狗开机自启 `QQMemoryRelayWatch.vbs`、立即拉起；启动脚本改成相对路径（任意目录可跑，端口/上游可用 RELAY_PORT / RELAY_UPSTREAM 覆盖），实测临时目录 + 18799 端口启动并转发成功。单独的中转站包仍保留（`memory-bridge-relay-v1.0.3.zip`）。
 - **套件 1.1.50 / 补丁 1.1.51 / 插件 1.1.6 / 中转站 1.0.1（上一版，2026-12-23）**：记忆库客户端管理页新增「总结中转站」面板——显示中转站/上游是否正常、token 是否有效、累计请求、成功失败、平均耗时、最近请求和最近 5 条转发记录，带「测试中转站」按钮（走完整链路），5 秒自动刷新；中转站新增 /status、/logs、/test，统计与首页状态页；插件 1.1.6 修复总结连续失败 3 次会清空待处理消息丢消息的问题（改为保留消息、30 秒→300 秒退避重试）；中转站加了看门狗（15 秒探活、掉了自动拉起）与计划任务。
 - **套件 1.1.49 / 补丁 1.1.50 / 插件 1.1.5（上一版，2026-12-23）**：总结改为走本地中转站（18700 → 千问桥 18667），桥和记忆库都不改。插件新增 `model.provider=relay`、`relay_base_url`、`relay_model`；中转站带 `/health` 自检、`/` 页面和 OpenAI 兼容 `/v1/chat/completions`，`memory-bridge-relay-v1.0.3.zip` 单独发布。实测 14 条消息经中转站总结出 4 条记忆，桥返回 200。
