@@ -10,7 +10,7 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.34.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.34.zip) | 1.3.34 | 5.5 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.35.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.35.zip) | 1.3.35 | 5.5 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
@@ -59,6 +59,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-24）
 
+- **全量一键包 1.3.35（本次，2026-12-24）**：跟随套件 1.1.55（QQ 记忆插件 1.2.0 图片/表情包理解）重拼；八个成员取当前仓库版本：套件 1.1.55、DSH 插件 1.1.9、千问办公桥 1.0.6、WorkBuddy 桥 1.0.0、网页版 AI 对话桥 1.0.1、千问办公记忆插件 1.0.0、WorkBuddy 记忆插件 1.0.1、开机自启 1.0.4。闸门 135 个受管文件与源码一致。另：仓库里混入的 qq-memory-kit 压缩包是套件 1.1.55 的旧残余（少 5 个文件、版本号却自称 1.1.55），已移出发布目录。
 - **QQ 记忆插件 1.2.0 / 套件 1.1.55 / 补丁 1.1.56（本次，2026-12-24）**：桥接模型现在能「看懂」聊天里的图片和表情包了。根因：插件只采集文字，纯图片/纯表情包消息被整条丢弃，`mface` 段被 AstrBot 适配器忽略，总结模型只看到 `[图片]` 占位。修复：①采集层从 OneBot 原始消息段解析 `image`（含 `sub_type=1` 动画表情）/`mface`/`face`，纯图片、纯表情包消息不再丢，QQ 小表情按内置 362 条系统表情目录译成中文名（如 `[QQ表情:斜眼笑]`），历史补拉同样解析；②总结前把图片下载下来（GIF/WebP 自动取一帧转 PNG，带 QQ 图片链接过期重签），交给视觉模型转写成一句中文描述（默认走中转站 18700 的 `qwen4-max`，也可配 `deepseek-v4.1-flash` 或本地 Ollama 视觉模型），同 URL 进程内缓存；③提示词告知模型这些描述不是原话：用来理解语气情绪，纯表情不单记，图片里有明确事实时可提取、`evidence` 原样引用含描述的整段；④下载失败/识图超时/超出每批预算时保留占位，不阻塞总结；新增 `media` 配置组（enabled、vision_base_url、vision_model、max_per_batch、timeout_seconds、max_image_mb、max_desc_chars）。
 - **闸门纳管全部 24 个包后，补发 7 个落后于源码的包（本次，2026-12-24）**：构建闸门接上了其余 18 个包的源码映射，发现 5 个包的源码比发布包新，现全部按当前源码重打并升 patch：`dsh-file-locator 0.5.2`（源码 12-13 17:31 的改动：client.js/locale/README/package.json）、`dsh-webchat-bridge 1.0.1`（源码 12-13 14:01–14:50 的改动，含网页扩展）、`qw-bridge 1.0.6`（直接沿用 dist 里已按源码打好的 1.0.6 包：1.0.5 去掉包内本机绝对路径改发 `qw-guard.vbs.template`、1.0.6 新增《使用文档.md》）、`qq-memory-autostart 1.0.4`（`pipeline_guard.py` 同步 12-19 版，`autostart.ps1` 取 qq-memory-offline 最新版）、`dsh-session-organizer-kit 1.0.2`（插件文件同步到 1.0.1 源码，修掉包内 `package.json` 版本还写 1.0.0）。跟随重打的伞包：`dsh-agent-plugins 1.1.9`（包内 dsh-file-locator 换新）、`ai-memory-allinone 1.3.34`（八个成员全取当前版本）。闸门：24/24 全部 VERIFIED。
 - **全量一键包 1.3.33（上一版，2026-12-24）**：只重打包，不涉及新功能。上一版 1.3.32 是 12-18 打的，里面的套件部分还是旧代码（`dashboard.html` 缺 3D 脑图 `renderBrain`/`HOLO-BRAIN` 与总结中转站面板，`memory_service.py` 等也未同步）；本版按当前组件重新拼装：01 套件 1.1.54、02 DSH 插件 1.1.8、03 千问办公桥 1.0.4、04/04b 桥梁、05 千问办公记忆插件 1.0.0、06 WorkBuddy 插件 1.0.1、07 开机自启 1.0.3；`app/tools/activation_report.py` 的旧重复副本不再单独带（套件包内已是新版）；`一键安装.bat` 换行由 LF 归一为 CRLF。已过构建闸门（31 个文件与源码一致）。同步修正下载表里过期的版本号与两条直链。
