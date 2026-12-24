@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.54.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.54.zip) | 1.1.54 | 5.02 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.55.zip) | 1.1.55 | 5.03 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.9.zip) | 1.1.9 | 271 KB |
 | **千问办公桥** | [qw-bridge-v1.0.6.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.6.zip) | 1.0.6 | 93 KB |
 
@@ -28,8 +28,8 @@
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.1 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.19.zip) | 1.0.19 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.55.zip) | 1.1.55 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.20.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.20.zip) | 1.0.20 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.56.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.56.zip) | 1.1.56 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.4.zip) | 1.0.4 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -58,6 +58,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-24）
 
+- **QQ 记忆插件 1.2.0 / 套件 1.1.55 / 补丁 1.1.56（本次，2026-12-24）**：桥接模型现在能「看懂」聊天里的图片和表情包了。根因：插件只采集文字，纯图片/纯表情包消息被整条丢弃，`mface` 段被 AstrBot 适配器忽略，总结模型只看到 `[图片]` 占位。修复：①采集层从 OneBot 原始消息段解析 `image`（含 `sub_type=1` 动画表情）/`mface`/`face`，纯图片、纯表情包消息不再丢，QQ 小表情按内置 362 条系统表情目录译成中文名（如 `[QQ表情:斜眼笑]`），历史补拉同样解析；②总结前把图片下载下来（GIF/WebP 自动取一帧转 PNG，带 QQ 图片链接过期重签），交给视觉模型转写成一句中文描述（默认走中转站 18700 的 `qwen4-max`，也可配 `deepseek-v4.1-flash` 或本地 Ollama 视觉模型），同 URL 进程内缓存；③提示词告知模型这些描述不是原话：用来理解语气情绪，纯表情不单记，图片里有明确事实时可提取、`evidence` 原样引用含描述的整段；④下载失败/识图超时/超出每批预算时保留占位，不阻塞总结；新增 `media` 配置组（enabled、vision_base_url、vision_model、max_per_batch、timeout_seconds、max_image_mb、max_desc_chars）。
 - **闸门纳管全部 24 个包后，补发 7 个落后于源码的包（本次，2026-12-24）**：构建闸门接上了其余 18 个包的源码映射，发现 5 个包的源码比发布包新，现全部按当前源码重打并升 patch：`dsh-file-locator 0.5.2`（源码 12-13 17:31 的改动：client.js/locale/README/package.json）、`dsh-webchat-bridge 1.0.1`（源码 12-13 14:01–14:50 的改动，含网页扩展）、`qw-bridge 1.0.6`（直接沿用 dist 里已按源码打好的 1.0.6 包：1.0.5 去掉包内本机绝对路径改发 `qw-guard.vbs.template`、1.0.6 新增《使用文档.md》）、`qq-memory-autostart 1.0.4`（`pipeline_guard.py` 同步 12-19 版，`autostart.ps1` 取 qq-memory-offline 最新版）、`dsh-session-organizer-kit 1.0.2`（插件文件同步到 1.0.1 源码，修掉包内 `package.json` 版本还写 1.0.0）。跟随重打的伞包：`dsh-agent-plugins 1.1.9`（包内 dsh-file-locator 换新）、`ai-memory-allinone 1.3.34`（八个成员全取当前版本）。闸门：24/24 全部 VERIFIED。
 - **全量一键包 1.3.33（上一版，2026-12-24）**：只重打包，不涉及新功能。上一版 1.3.32 是 12-18 打的，里面的套件部分还是旧代码（`dashboard.html` 缺 3D 脑图 `renderBrain`/`HOLO-BRAIN` 与总结中转站面板，`memory_service.py` 等也未同步）；本版按当前组件重新拼装：01 套件 1.1.54、02 DSH 插件 1.1.8、03 千问办公桥 1.0.4、04/04b 桥梁、05 千问办公记忆插件 1.0.0、06 WorkBuddy 插件 1.0.1、07 开机自启 1.0.3；`app/tools/activation_report.py` 的旧重复副本不再单独带（套件包内已是新版）；`一键安装.bat` 换行由 LF 归一为 CRLF。已过构建闸门（31 个文件与源码一致）。同步修正下载表里过期的版本号与两条直链。
 - **套件 1.1.54 / 补丁 1.1.55 / 中转站 1.0.4（本次，2026-12-24）**：中转站看门狗全面换 pythonw（无 VBS）：计划任务 `MemoryRelayWatch` 每分钟 + 登录时由 `pythonw.exe` 直接运行 `watchdog.py`（窗口子系统程序，不产生控制台窗口），relay 由 watchdog 用 `CREATE_NO_WINDOW` 启动；彻底移除 wscript/VBS/.cmd 入口。修复了 12-23 夜里 DSH 重启把中转站和 Node 看门狗进程一起带走的问题——现在计划任务独立于 DSH 进程树。实测杀 relay 后 2 秒恢复，pythonw/node 可见窗口数 0。桌面端快捷方式也改为 `pythonw launch_memory_desktop.py`。
