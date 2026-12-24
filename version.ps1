@@ -160,10 +160,12 @@ switch ($Action) {
         foreach ($p in $m.components.PSObject.Properties) {
             $c = $p.Value
             if ($c.bigFile) { continue }
-            $name = Get-StandardName $p.Name $c.version
+            # 有 archive 字段就以它为准（memory-desktop 这类不是 zip，是 .exe）
+            $name = if ($c.archive) { $c.archive } else { Get-StandardName $p.Name $c.version }
+            $label = if ($c.displayName) { $c.displayName } else { $p.Name }
             $exists = Test-Path (Join-Path $here $name)
             $mark = if ($exists) { "" } else { "  (本地未生成)" }
-            Write-Host ("  {0,-34} v{1}" -f $c.displayName, $c.version)
+            Write-Host ("  {0,-34} v{1}" -f $label, $c.version)
             Write-Host ("    {0}/{1}{2}" -f $base, $name, $mark) -ForegroundColor Green
         }
         Write-Host ""
@@ -176,8 +178,9 @@ switch ($Action) {
         foreach ($p in $m.components.PSObject.Properties) {
             $c = $p.Value
             if ($c.bigFile) { continue }
-            $name = Get-StandardName $p.Name $c.version
-            Write-Output ("- [{0} v{1}]({2}/{3})" -f $c.displayName, $c.version, $base, $name)
+            $name = if ($c.archive) { $c.archive } else { Get-StandardName $p.Name $c.version }
+            $label = if ($c.displayName) { $c.displayName } else { $p.Name }
+            Write-Output ("- [{0} v{1}]({2}/{3})" -f $label, $c.version, $base, $name)
         }
     }
     default {

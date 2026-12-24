@@ -1,6 +1,0 @@
-﻿component=qwenwork-memory-plugin
-version=1.0.0
-displayName=千问办公记忆插件
-built=2026-12-13 10:36:00
-semver=MAJOR.MINOR.PATCH
-说明=解压后运行 install.ps1 安装到千问办公
