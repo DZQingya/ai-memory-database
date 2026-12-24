@@ -43,14 +43,20 @@
       "size": 43737
     },
     "dsh-agent-plugins": {
-      "version": "1.1.8",
+      "version": "1.1.9",
       "displayName": "DSH 插件包",
       "description": "dsh-memory + dsh-memory-native + dsh-step-cost 三个 DSH 插件。",
-      "archive": "dsh-agent-plugins-v1.1.8.zip",
+      "archive": "dsh-agent-plugins-v1.1.9.zip",
       "entry": "安装插件.bat",
       "contains": [
+        "dsh-auto-semver 1.0.0",
+        "dsh-browser 1.0.1",
+        "dsh-file-locator 0.5.2",
         "dsh-memory 1.0.0",
-        "dsh-memory-native 1.0.3",
+        "dsh-memory-native 1.0.9",
+        "dsh-persona-profile 1.0.0",
+        "dsh-ppt-studio 1.0.0",
+        "dsh-session-organizer 1.0.1",
         "dsh-step-cost 0.2.0"
       ],
       "changelog": "1.1.3 dsh-memory-native 更新为源码最新（原先落后一个版本）；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；同步 dsh-memory-native 1.0.7 的 rev 振荡修复；类脑 v4.2：search 排序接激活度（score × (0.85+0.15·act)，faded 永不排除）；recall 同一 item 1 小时内最多记 1 条事件（防刷）；DSH 插件注入后调 POST /v1/touch {kind:'inject'}——此前从不调用，导致 memory_access 全是 write、inject 永远为 0，'会沉会浮'在生产里没跑起来；类脑 v4.9（复核发现 inject 增速 22 条/分钟）：插件只对「本轮新进入上下文」的条目记 inject（复用 state.kept 判断），brief 只在内容变化时记；服务端 _record_access 加 dedupe_minutes，/v1/touch 对 inject 用 30 分钟窗口兜底；插件探活 /health 失败时限频 warn（不写进 system prompt）；touch 带 context_id（agent:project:turn），把注入批次与后续 recall 关联；WAL checkpoint 回收"
@@ -64,18 +70,18 @@
       "changelog": "1.0.1 剔除误打包的 hooks/usage.json（运行时计数，含记忆 UUID）"
     },
     "qw-bridge": {
-      "version": "1.0.4",
+      "version": "1.0.6",
       "displayName": "千问办公 × DSH 桥",
       "description": "让千问办公走 DSH 的 provider，含识图插件。",
-      "archive": "qw-bridge-v1.0.4.zip",
+      "archive": "qw-bridge-v1.0.6.zip",
       "entry": "1-安装.bat",
       "changelog": "1.0.6 包内新增《使用文档.md》（面向使用者的安装/握手/选模型/排障/卸载）；1.0.5 修复分发包内含本机绝对路径：守护入口改为 qw-guard.vbs.template，安装时按目标机的 node 与目录生成；1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
     },
     "qq-memory-autostart": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "displayName": "开机自启补丁",
       "description": "给记忆库加开机自启。",
-      "archive": "qq-memory-autostart-v1.0.3.zip",
+      "archive": "qq-memory-autostart-v1.0.4.zip",
       "entry": "设置开机自启.bat",
       "changelog": "1.0.3 守护范围扩到 Ollama(11434)，巡检 10 分钟缩到 5 分钟；模型目录改为「含 bge-m3 且最全」精确探测，修 Ollama 自动升级后库里缺 7b 目录选错；1.0.2 自动收掉 AstrBot 控制台窗口"
     },
@@ -108,14 +114,14 @@
       "changelog": "1.0.0 首个版本：8 个主题分组 + 标题搜索 + 一键打开会话"
     },
     "dsh-session-organizer-kit": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "displayName": "DSH 会话分类 · 一键包",
       "description": "含安装器，双击装好并登记进 DSH profile，适合不想手动操作的人。",
-      "archive": "dsh-session-organizer-kit-v1.0.1.zip",
+      "archive": "dsh-session-organizer-kit-v1.0.2.zip",
       "entry": "一键安装.bat",
       "appliesTo": "DSH desktop >= 1.0.0",
       "contains": [
-        "dsh-session-organizer 1.0.0"
+        "dsh-session-organizer 1.0.1"
       ]
     },
     "dsh-auto-semver": {
@@ -140,20 +146,21 @@
       "changelog": "1.0.0 首个发布包：流式思考、识图、工具 schema 修复"
     },
     "ai-memory-allinone": {
-      "version": "1.3.33",
+      "version": "1.3.34",
       "displayName": "全量一键包",
       "description": "一次装完：记忆库 + 7 个 DSH 插件 + 千问桥 + WorkBuddy 桥 + 两个记忆插件。仅在明确要求全量打包时使用。",
-      "archive": "ai-memory-allinone-v1.3.33.zip",
+      "archive": "ai-memory-allinone-v1.3.34.zip",
       "entry": "一键安装.bat",
       "appliesTo": "Windows + DSH desktop",
       "contains": [
-        "ai-memory-suite 1.1.12",
-        "dsh-agent-plugins 1.1.6",
-        "qw-bridge 1.0.4",
+        "ai-memory-suite 1.1.54",
+        "dsh-agent-plugins 1.1.9",
+        "qw-bridge 1.0.6",
         "dsh-workbuddy-bridge 1.0.0",
+        "dsh-webchat-bridge 1.0.1",
         "qwenwork-memory-plugin 1.0.0",
         "workbuddy-memory-native 1.0.1",
-        "qq-memory-autostart 1.0.3"
+        "qq-memory-autostart 1.0.4"
       ],
       "changelog": "1.3.9 修复构建回退：包内 memory_service 与 dsh-memory-native 都对齐源码最新；1.3.8 修分层口径与 8765/8766 鉴权；修复 Host 校验的两个问题：urlsplit 未导入导致所有请求 403（服务不可用）、解析失败时应跳过该层而非静默全禁，IPv6 的 [::1]:端口 现在能正常访问；同时全量刷新包内辅助文件（此前的 README 与 cordis.patch.yml 落后于源码，后者会让装包后的注入参数停在 120 秒/3 条的旧默认）；补入 memory_watchdog.py；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；剔除包内不应发布的备份与运行时状态文件（*.bak-schema、hooks/usage.json）；/health 新增 active_memories / db_bytes / db_suspicious / db_expected，让调用方能判断「这个服务看的是不是我要的那个库」（12-14 那次指到空库时 ok 仍是 true）；GET /v1/search 不再刷新 last_access，改由显式 POST /v1/touch 记账（否则检索偏好高分项会让分层衰减自我失效）；同步类脑记忆系统 v3 与 dsh-memory-native 1.0.7。注意全量包是快照，日常更新建议用单组件包；类脑记忆 v4：新增 memory_access 事件账本（append-only，write/inject/recall/confirm/correct）与 memory_revisions；激活度改为幂律派生 B=Σw·(1+age/30d)^-0.5、act=1-e^-B，由事件重算不再靠字段累加；**build_context 首次真正读取激活度**（Relevance×act），此前 v3 的 activation/region 在检索与注入路径上完全没接线；WM 改为容量约束（每 scope top-7）；删除硬编码写入 0.86、recall 加性 +0.34、情绪词表打分（改行为信号 salience）；consolidate 幂等且只更新变化行；类脑 v4.1：修「改端口号被自动合并」——_find_near_duplicate 达到 0.92 后还看结构化差异（数字/引号/URL/路径/否定极性），有差异不合并而是建 conflicts 边；新增 _find_conflict；memory_revisions 接进 PATCH（改 text 留旧版）+ correct 事件；dedup 记 repeat 事件（weight 0.35）；/v1/touch 加 kind（默认 inject 0.15，不再冒充 recall）；写入后立即按公式填 activation；删掉 v3 遗留的 activation_of；修复 _find_conflict 对 numpy 数组做真值判断抛异常被 except 吞掉导致静默失效；类脑 v4.2：search 排序接激活度（score × (0.85+0.15·act)，faded 永不排除）；recall 同一 item 1 小时内最多记 1 条事件（防刷）；DSH 插件注入后调 POST /v1/touch {kind:'inject'}——此前从不调用，导致 memory_access 全是 write、inject 永远为 0，'会沉会浮'在生产里没跑起来；类脑 v4.3（复核实测 4 个问题的修复）：**inject 计入激活度会自激循环**（12h 72 次即顶满）→ activation_map/consolidate 一律排除 inject 事件；**否定词表去单字**（「非常/别人」被误判为否定 → 假冲突），改用多字操作词 + 先剔除伪否定复合词；**取消语义自动合并**（余弦 0.92 会吞掉追加信息，如「端口 8765，负责人小明」）→ 只保留 normalized 完全相等的 dedup；**build_context 候选集补 WM/pinned**（此前只拉 recent(80)，老而常 recall 的永远进不了上下文）；update 空改动不再记 correct；typed_tokens 改 sorted；memory-desktop 点开记忆改回 kind=recall；类脑 v4.4：删除重复的 _negation_present（旧版覆盖新版，英文否定漏检且「不得不」误报——'this is not ok' 曾返回 False）；TOUCH_KINDS 抽成模块常量、/v1/touch 用它做白名单、测试改真测（原为恒真断言）；/health 加 access_events 按 kind 计数（证明埋点是否真在跑，inject=0 一眼可见）；update() 用 sanitize 后的文本比较（'abc ' vs 'abc' 不再误记 revision+correct）；build_context 的 WM/pinned 候选按 agent 过滤（别混进别的 agent 的工作记忆）；类脑 v4.5：新增 GET /v1/memories/{id}/timeline?limit=N（只读）——合并 memory_access（write/inject/recall/confirm/correct/repeat）、memory_events 审计、memory_revisions 文本修订三类账本，按时间倒序返回 total；不写库、不动 last_access/access_count；已删除记忆仍可看（审计），未知 id 404，limit 上限 500。新增 tests/test_brain_v45.py（只读/顺序/404/已删可看/limit 上限）；类脑 v4.6（复核发现）：`timeline.total` 改用三张表 COUNT(*) 相加——此前取 LIMIT 后的 len(events)，单层超 limit 时会少报（热记忆一天 ~144 条 inject）；时间线排序改为解析时间戳（_event_ts）——库里混着 naive 与 +08:00，纯字符串排序在混入 +00:00 后错序；新增两条测试（total 真实总数、混合时区排序）；类脑 v4.7（复核发现的方向性错误）：naive 时间戳是**本地时间**（+08:00）不是 UTC——依据：naive 2026-12-07T01:08:17 紧贴本地 01:08:28+08:00 事件，当 UTC 会变成 09:08 的无活动时段；_event_ts 与 _parse_iso_any 的 naive 一律补本地时区（此前补 UTC，排序会错、算 age 差 8h）；原时区测试三种实现都通过、没有区分力，换成两条能分别抓「naive=UTC」与「字符串排序」的测试；类脑 v4.8：补齐剩下两处 naive 当 UTC——`MemoryStore._parse_iso`（被 _time_proximity/_recency/_decay/search 的 time_center 使用）与 `_init_db` 的 v3 冷启动回填 age_h，都改成 naive=本地；新增 `test_time_proximity_naive_is_local`（naive 01:00 应比01:00+00:00 更接近 02:00+08 的 center）；类脑 v4.9（复核发现 inject 增速 22 条/分钟）：插件只对「本轮新进入上下文」的条目记 inject（复用 state.kept 判断），brief 只在内容变化时记；服务端 _record_access 加 dedupe_minutes，/v1/touch 对 inject 用 30 分钟窗口兜底；插件探活 /health 失败时限频 warn（不写进 system prompt）；touch 带 context_id（agent:project:turn），把注入批次与后续 recall 关联；WAL checkpoint 回收；类脑 v4.10（复核发现）：dedupe 窗口比较的时区 bug——cutoff 用 UTC、库里 at 是本地 +08:00，字符串比较把「2 小时前」误判成窗口内（'13:36+08:00' >= '07:06+00:00'），导致 inject 被过度压掉、recall 同一天第二次不记（激活度少算、M1 样本偏少）；两处都改成 `datetime(at) >= datetime(?)` 交给 SQLite 正规化；/v1/touch 的 recall 也走 60 分钟去重（与 recall() 一致）；新增两条陈旧事件回归测试；新增 `tools/activation_report.py`（只读）：统计 M1（注入后 24h 内被打开）与 M2（注入后被纠正/重复），**按注入次数分桶**报命中率——M1 有选择偏差，单一比值会随注入量漂移，分桶才可比；同时报 inject 事件数、覆盖记忆数、context_id 数；修 activation_report 的统计口径：分子分母统一按「记忆」计（此前按 inject 事件累加、分母按记忆，能算出 300%），只统计注入已满 N 小时的成熟样本（未满的单列并提示），新增 --as-of 复现任意时点报告；feedback 基础：新增 dismiss（没用）kind——权重 0、与 inject 一样排除出激活度，只做指标不做负向排序；inject 的 weight 改为存「注入时该条的 act」（报告可按 act 分桶校准阈值）；activation_report 成熟度比较改用 UTC（此前 datetime('now','localtime') 比 UTC 时间，阈值提前 8 小时）；activation_report 加 --since（排除 v4.13 之前 weight=0.15 的旧哨兵）与 M4/M5（注入后窗口内被 confirm/dismiss，口径同 M1/M2：按记忆、只算成熟样本）；memory-desktop 加行内三按钮：有用→confirm、纠正→行内编辑+PATCH text、没用→dismiss，点完禁用防双击，全部带 context_id=desktop；修 desktop「纠正」截断长记忆的 bug（编辑改用全文，不再取渲染的前 260 字）；测试库改用 SQLite backup API（此前 shutil.copy WAL 库得到不一致快照，偶发 TypeError）；memory-desktop 作为独立可选组件进发布；astrbot_plugin_qq_memory 1.0.3：8766 管理接口 CORS 白名单加 http://tauri.localhost / https://tauri.localhost（桌面端管理页此前 403）；同步运行时版的两个修复（8766 白名单+Host 校验、重启前先查库路径）到发布源；contains 对齐 1.0.3；memory_service 1.1.2：/v1/graph 加 region/layer/assertion/repeat_count/access_count/last_access/created_at （桌面端星云脑区/层级筛选需要，之前 graph 不返回这些字段导致筛选全空）、graph limit 上限 2000→5000（库 2547 条不再截断）"
     },
@@ -170,10 +177,10 @@
       "changelog": "1.0.0 首个版本：5 类行为测量 + 策略映射 + 纠正持久化；persona_show / persona_correct / persona_reset 三个工具；清洗 AI 回复误标为用户消息、任务记录误判雷区、小样本强度虚高三个坑。"
     },
     "dsh-file-locator": {
-      "version": "0.5.1",
+      "version": "0.5.2",
       "displayName": "DSH 交付文件定位",
       "description": "列出每轮交付/写入/改动的文件，支持复制路径、在文件夹中显示、压缩（7-Zip/WinRAR/内置）、解压、回收站、打开方式等。",
-      "archive": "dsh-file-locator-v0.5.1.zip",
+      "archive": "dsh-file-locator-v0.5.2.zip",
       "entry": "DSH 插件页添加本地目录",
       "appliesTo": "DSH desktop >= 1.0.0"
     },
@@ -220,10 +227,10 @@
       "appliesTo": "DSH desktop >= 0.2.2"
     },
     "dsh-webchat-bridge": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "网页版 AI 对话桥",
       "description": "把浏览器里已登录的网页版 AI 对话（DeepSeek/ChatGPT/Claude/Gemini/千问网页版）封装成本地 OpenAI 兼容接口，端口 18669。",
-      "archive": "dsh-webchat-bridge-v1.0.0.zip",
+      "archive": "dsh-webchat-bridge-v1.0.1.zip",
       "entry": "install.ps1",
       "appliesTo": "Windows + Node.js + 已登录的浏览器"
     },
