@@ -10,15 +10,15 @@
 
 | 包 | 直链 | 版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| **全量一键包** | [ai-memory-allinone-v1.3.13.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.13.zip) | 1.3.13 | 5.3 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
+| **全量一键包** | [ai-memory-allinone-v1.3.33.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-allinone-v1.3.33.zip) | 1.3.33 | 5.5 MB | 解压后双击「一键安装.bat」，记忆库 + 全部 DSH 插件 + 两个桥 + 两个记忆插件一次装完 |
 
 ### 发给朋友装这三个
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.54.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.54.zip) | 1.3.5 | 4.98 MB |
-| **DSH 插件** | [dsh-agent-plugins-v1.1.5.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.5.zip) | 1.1.2 | 266 KB |
-| **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.2 | 88 KB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.54.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.54.zip) | 1.1.54 | 5.02 MB |
+| **DSH 插件** | [dsh-agent-plugins-v1.1.8.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.8.zip) | 1.1.8 | 271 KB |
+| **千问办公桥** | [qw-bridge-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.4.zip) | 1.0.4 | 89 KB |
 
 ### 按需
 
@@ -27,9 +27,9 @@
 | **DSH 会话分类（一键包）** | [dsh-session-organizer-kit-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-kit-v1.0.1.zip) | 1.0.1 | 双击装好，对话按主题归组 |
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
-| WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.0 | WorkBuddy 侧插件 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.19.zip) | 1.1.6 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.55.zip) | 1.3.5 | 已装离线版打补丁，可回滚 |
+| WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.1 | WorkBuddy 侧插件 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.19.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.19.zip) | 1.0.19 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.55.zip) | 1.1.55 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.3.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.3.zip) | 1.0.3 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -56,8 +56,9 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 - [memory-desktop-setup-0.5.17.exe](memory-desktop-setup-0.5.17.exe) —— 0.5.15 配合记忆服务 v5：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
-### 本次更新（2026-12-20）
+### 本次更新（2026-12-24）
 
+- **全量一键包 1.3.33（本次，2026-12-24）**：只重打包，不涉及新功能。上一版 1.3.32 是 12-18 打的，里面的套件部分还是旧代码（`dashboard.html` 缺 3D 脑图 `renderBrain`/`HOLO-BRAIN` 与总结中转站面板，`memory_service.py` 等也未同步）；本版按当前组件重新拼装：01 套件 1.1.54、02 DSH 插件 1.1.8、03 千问办公桥 1.0.4、04/04b 桥梁、05 千问办公记忆插件 1.0.0、06 WorkBuddy 插件 1.0.1、07 开机自启 1.0.3；`app/tools/activation_report.py` 的旧重复副本不再单独带（套件包内已是新版）；`一键安装.bat` 换行由 LF 归一为 CRLF。已过构建闸门（31 个文件与源码一致）。同步修正下载表里过期的版本号与两条直链。
 - **套件 1.1.54 / 补丁 1.1.55 / 中转站 1.0.4（本次，2026-12-24）**：中转站看门狗全面换 pythonw（无 VBS）：计划任务 `MemoryRelayWatch` 每分钟 + 登录时由 `pythonw.exe` 直接运行 `watchdog.py`（窗口子系统程序，不产生控制台窗口），relay 由 watchdog 用 `CREATE_NO_WINDOW` 启动；彻底移除 wscript/VBS/.cmd 入口。修复了 12-23 夜里 DSH 重启把中转站和 Node 看门狗进程一起带走的问题——现在计划任务独立于 DSH 进程树。实测杀 relay 后 2 秒恢复，pythonw/node 可见窗口数 0。桌面端快捷方式也改为 `pythonw launch_memory_desktop.py`。
 - **套件 1.1.53 / 补丁 1.1.54 / 桌面端 0.5.17（上一版，2026-12-23）**：恢复 3D 全息脑图——0.5.16 把桌面端页面换成 dashboard.html 时把 `renderBrain` / `brain-canvas` / HOLO-BRAIN 3D 视图弄丢了；现在桌面端与网页控制台用同一份含 3D 脑图的页面（图谱 tab = HOLO-BRAIN 3D 脑区视图，2D 关系图退到 graph2d），管理页的总结中转站面板保留。
 - **套件 1.1.52 / 补丁 1.1.53 / 中转站 1.0.3（上一版，2026-12-23）**：修「闪黑窗抢焦点」——删除每分钟执行 `.cmd` 的计划任务（每跑一次会拉起 cmd 控制台窗口）；看门狗改为 Node 脚本 `watchdog.mjs`，由 `watchdog-start.vbs` 通过 wscript 窗口样式 0 启动（全程无控制台窗口）；安装/更新脚本改为注册 `QQMemoryRelayWatch.vbs`（wscript 调 watchdog-start.vbs）。中转站包内移除 `watchdog.ps1`、`start-relay-hidden.cmd`。
@@ -72,7 +73,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 - **套件 1.1.42 / 补丁 1.1.43 / 插件 1.0.9（上一版）**：窄边修复——代次簿记只在 True→False（会话被移出监听）时递增，移除后重新加回不会误杀该会话在途总结；其余同下一行。
 - **套件 1.1.41 / 补丁 1.1.42 / 插件 1.0.8（上一版）**：修 1.0.7 新引入的“无关 targets 变更误丢正在总结会话”缺陷——代次改为按会话记录，只有该会话自身的监听状态变化才中止；@register 版本号对齐 1.0.8。其余同下一行。
 - **套件 1.1.40 / 补丁 1.1.41 / 插件 1.0.7（上一版）**：复核阻断修复。移除监听时正在进行的总结也会立即中止（每批/每条写入前校验 targets，并用 targets 代次号防止“移除又加回”的窗口）；meta 缺字段的遗留会话在补拉/总结/清理三处改为 fail-closed（直接清理，不再绕过白名单）。其余同下一行。
-- **套件 1.1.39 / 补丁 1.1.40 / 插件 1.0.6（上一版）**：修「管理界面移除群监听后仍写入记忆」——插件 1.0.6 的 `_backfill_all` / `_flush_due` 只处理当前 `capture.targets` 内的会话；移除监听时清掉遗留会话与待处理消息。已在 #1130386567 上验证：移除后不再补拉/写入，遗留会话被清理。单插件包 `astrbot-plugin-qq-memory-v1.0.12.zip` 同步。其余同下一行。
+- **套件 1.1.39 / 补丁 1.1.40 / 插件 1.0.6（上一版）**：修「管理界面移除群监听后仍写入记忆」——插件 1.0.6 的 `_backfill_all` / `_flush_due` 只处理当前 `capture.targets` 内的会话；移除监听时清掉遗留会话与待处理消息。已在 #1130386567 上验证：移除后不再补拉/写入，遗留会话被清理。单插件包同步更新（当前包名见 `VERSIONS.json`）。其余同下一行。
 - **套件 1.1.38 / 补丁 1.1.39 / memory_service 1.3.1（上一版）**：包内新增 `AGENTS.md`（指令指针）与 `AGENTS_MASTER.md`（通用规则），安装脚本写入记忆库安装目录（默认 `%LOCALAPPDATA%\QQMemory`）；补丁更新同步到离线包根目录与已装目录。解决朋友机器没有 Agent 指令文件的问题；文件内全部用 `%LOCALAPPDATA%` 与运行时探测，无本机绝对路径。其余同下一行。
 - **记忆服务 1.3.1 / 套件 1.1.37 / 补丁 1.1.38（上一版）**：检索 v6 修复版。FTS 权重 0.5；因果类查询（为什么/原因/根因等）FTS 只取稀有词（df≤全库1%），修复独立复核发现的旧 v5 回归 query（桌面端全节点显示、记忆库黑窗）。`PATCH text` 重算向量，自动摘要 `summary=text[:240]` 同步更新，旧文本不再留在 FTS/摘要里；自定义 summary 不动。`/health` 增加 `fts_rows/fts_orphan/active_without_fts`；本地启动脚本最多等 90 秒，看门狗探活 30 秒并记录 `data/service-watchdog.log`。本机 2896 条：40 条训练查询 hit@1 0.85 / MRR@10 0.908，15 条留出查询 hit@1 1.00；HTTP 约 120–130ms（旧 v5 约 250ms）。保留 `/v1/search?engine=v5` 与 `UNIFIED_MEMORY_SEARCH_ENGINE=v5` 回滚。1.3.0/1.1.36/1.1.37 因排序回归已弃用。
 
