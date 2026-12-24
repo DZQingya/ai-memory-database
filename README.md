@@ -26,6 +26,7 @@
 |---|---|---|---|
 | **DSH 会话分类（一键包）** | [dsh-session-organizer-kit-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-kit-v1.0.2.zip) | 1.0.2 | 双击装好，对话按主题归组 |
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
+| DSH 交付文件定位 | [dsh-file-locator-v0.5.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-file-locator-v0.5.2.zip) | 0.5.2 | 列出每轮交付/改动的文件，支持复制路径、文件夹中显示、压缩/解压等 |
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.1 | WorkBuddy 侧插件 |
 | QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.20.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.20.zip) | 1.0.20 | 只更新 QQ 插件 |
