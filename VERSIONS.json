@@ -7,7 +7,7 @@
     "MINOR": "新增功能，向后兼容",
     "PATCH": "修 bug，行为不变"
   },
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "components": {
     "ai-memory-suite": {
       "version": "1.1.55",
@@ -70,12 +70,12 @@
       "changelog": "1.0.1 剔除误打包的 hooks/usage.json（运行时计数，含记忆 UUID）"
     },
     "qw-bridge": {
-      "version": "1.0.6",
+      "version": "1.0.7",
       "displayName": "千问办公 × DSH 桥",
       "description": "让千问办公走 DSH 的 provider，含识图插件。",
-      "archive": "qw-bridge-v1.0.6.zip",
+      "archive": "qw-bridge-v1.0.7.zip",
       "entry": "1-安装.bat",
-      "changelog": "1.0.6 包内新增《使用文档.md》（面向使用者的安装/握手/选模型/排障/卸载）；1.0.5 修复分发包内含本机绝对路径：守护入口改为 qw-guard.vbs.template，安装时按目标机的 node 与目录生成；1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
+      "changelog": "1.0.7（2026-12-25，合并外部 12-25 更新包）：新增 mint-token.mjs——用业务 token 调接口直接换模型 token，不依赖界面；token-keeper 续期首选 API 直换、失败回退界面，token 缺失主动换取、过期重试 90s→60s、业务 token 健康度告警（<2 天提醒），加 pid 锁单实例；qw-guard 新增千问 9230 巡检、同组件 40 秒启动冷却、整轮 4 分钟硬上限、guard-state.json、异常不崩；守护/开机自启/记忆快照改用 conhost --headless 无窗口启动；bridge/extract-biz-token/memory-snapshot 改用 fileURLToPath。保留本机更新的 agent-bridge（思考强度+增量事件游标+流式思考）、vision 默认 deepseek-flash、便携安装脚本。 | 1.0.6 包内新增《使用文档.md》（面向使用者的安装/握手/选模型/排障/卸载）；1.0.5 修复分发包内含本机绝对路径：守护入口改为 qw-guard.vbs.template，安装时按目标机的 node 与目录生成；1.0.4 一键更新：安装脚本自动关闭占用中的千问完成 Launcher 接管，更新后自动重开；解压到任意目录也会同步到已安装目录（不覆盖 token/日志）"
     },
     "qq-memory-autostart": {
       "version": "1.0.4",
