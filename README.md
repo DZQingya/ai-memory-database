@@ -1,4 +1,4 @@
-# AI 记忆库 · 发布包
+﻿# AI 记忆库 · 发布包
 
 **版本规范**：语义化 `MAJOR.MINOR.PATCH`，包名 `<组件>-v<版本>.zip`。
 唯一真源 [`VERSIONS.json`](VERSIONS.json)，工具 `.\version.ps1`。
@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **记忆库（底座，必装）** | [ai-memory-suite-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.55.zip) | 1.1.55 | 5.03 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.9.zip) | 1.1.9 | 271 KB |
-| **千问办公桥** | [qw-bridge-v1.0.7.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.7.zip) | 1.0.7 | 100 KB |
+| **千问办公桥** | [qw-bridge-v1.0.8.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.8.zip) | 1.0.8 | 104 KB |
 
 ### 按需
 
