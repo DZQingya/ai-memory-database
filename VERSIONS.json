@@ -270,6 +270,17 @@
       "changelog": "1.0.0（2026-12-26）：首个版本。Host 半只注册只读本机路由 GET /qwen-model-badge/status?provider=...，探测 18667/18668/18666 健康接口（HTTP 2xx、ok!==false、hasToken!==false、token.expired!==true）；Client 半注册到会话槽 conversation.input.overlay，经宿主文档 Portal 在右下角渲染胶囊徽标，读取内置 modelSelection 投影（next ?? lastUsed）显示模型 id，薄荷绿圆点+模型名=在线，错误色「离线」=桥不可用，「检测中…」=首次探测，点击立即重测，每 8 秒轮询；只对 qwenwork / qwen-agent / workbuddy 三个桥接 provider 显示；右下偏移留出鲸鱼余额挂件位置。含中英 locale、docs/DETAIL.md、icon.svg。",
       "sha256": "8EF3B7E7BF108C5BED1F95E46DB411BEA578B960D2C80A188545047B00D60963",
       "size": 9674
+    },
+    "dsh-wb-account": {
+      "version": "1.0.1",
+      "displayName": "桥接账号（DSH 插件）",
+      "description": "DSH 会话输入框下方显示当前模型所属桥接的账号状态（客户端账号 vs 桥 token 是否一致），支持切换查看 WorkBuddy 国内版/国际版、千问办公、千问 Agent 四个桥，可刷新并验证可用性（真实调一次模型）；只读，不修改任何凭证。",
+      "archive": "dsh-wb-account-v1.0.1.zip",
+      "entry": "DSH 插件页添加本地插件目录，或 plugin_manager install_bundle 指向解压出的 dsh-wb-account 目录",
+      "appliesTo": "DSH desktop >= 0.3.0-rc.5",
+      "changelog": "1.0.1（2026-12-26，本机适配）：以用户提供的「桥接账号插件-v1.0.0.zip」为底，功能原样（Host 注册 /wb-account/status、/wb-account/verify 两个只读路由与 bridge_account_status / bridge_account_verify 两个工具；Client 注册 conversation.composer.dock 槽 id=wb-account、order=30 的状态条）；只改凭证路径解析为「环境变量 > 原版默认路径 > 本机实际路径」：WorkBuddy 国内版 token.json 额外认 D:\\DeepSeekWork\\wb-bridge\\token.json（DSH_WB_TOKEN_FILE 可覆盖），千问桥目录额外认 D:\\DeepSeekWork\\qw-bridge（QW_BRIDGE_DIR 可覆盖）；补 locale meta 标题/描述；使用说明追加本机适配一节。实测：workbuddy / qwenwork / qwen-agent 均 in-sync，workbuddy-ai 因 18669 未运行显示 no-token；验证 qwenwork/deepseek-flash 与 workbuddy/deepseek-v4-flash 均返回「可用」。",
+      "sha256": "BD5FDA4116DAD643EE1DB0BD3772A75F4A484F109A4E36888DBC8AD03CEB04ED",
+      "size": 12167
     }
   }
 }
