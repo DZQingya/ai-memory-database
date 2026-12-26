@@ -7,7 +7,7 @@
     "MINOR": "新增功能，向后兼容",
     "PATCH": "修 bug，行为不变"
   },
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "components": {
     "ai-memory-suite": {
       "version": "1.1.55",
@@ -257,6 +257,17 @@
       "changelog": "1.0.4：看门狗改 pythonw（watchdog.py，单实例，CREATE_NO_WINDOW 启动 relay）；去掉 watchdog.mjs / watchdog-start.vbs。",
       "sha256": "5811CBE65DE3509BAB3D16DDBC21223AD9FD5718A2D18D3184FDE1272A3B98EC",
       "size": 11252
+    },
+    "dsh-qwen-model-badge": {
+      "version": "1.0.0",
+      "displayName": "桥接模型徽标（DSH 插件）",
+      "description": "DSH 右下角悬浮徽标：显示当前会话选中的桥接模型（千问办公 / 千问Agent / WorkBuddy），实时探测对应本地桥是否在线，桥不可用时显示红色「离线」。",
+      "archive": "dsh-qwen-model-badge-v1.0.0.zip",
+      "entry": "DSH 插件页添加本地插件目录（或由插件管理 install_bundle 指向解压目录）",
+      "appliesTo": "DSH desktop >= 0.3.0-rc.5",
+      "changelog": "1.0.0（2026-12-26）：首个版本。Host 半只注册只读本机路由 GET /qwen-model-badge/status?provider=...，探测 18667/18668/18666 健康接口（HTTP 2xx、ok!==false、hasToken!==false、token.expired!==true）；Client 半注册到会话槽 conversation.input.overlay，经宿主文档 Portal 在右下角渲染胶囊徽标，读取内置 modelSelection 投影（next ?? lastUsed）显示模型 id，薄荷绿圆点+模型名=在线，错误色「离线」=桥不可用，「检测中…」=首次探测，点击立即重测，每 8 秒轮询；只对 qwenwork / qwen-agent / workbuddy 三个桥接 provider 显示；右下偏移留出鲸鱼余额挂件位置。含中英 locale、docs/DETAIL.md、icon.svg。",
+      "sha256": "8EF3B7E7BF108C5BED1F95E46DB411BEA578B960D2C80A188545047B00D60963",
+      "size": 9674
     }
   }
 }
