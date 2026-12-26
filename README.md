@@ -16,9 +16,9 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.55.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.55.zip) | 1.1.55 | 5.03 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.56.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.56.zip) | 1.1.56 | 5.03 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.9.zip) | 1.1.9 | 271 KB |
-| **千问办公桥** | [qw-bridge-v1.0.8.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.8.zip) | 1.0.8 | 104 KB |
+| **千问办公桥** | [qw-bridge-v1.0.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.9.zip) | 1.0.9 | 104 KB |
 
 ### 按需
 
@@ -27,11 +27,11 @@
 | **DSH 会话分类（一键包）** | [dsh-session-organizer-kit-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-kit-v1.0.2.zip) | 1.0.2 | 双击装好，对话按主题归组 |
 | DSH 会话分类（单插件） | [dsh-session-organizer-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-session-organizer-v1.0.1.zip) | 1.0.1 | 已在插件页手动装的人用 |
 | DSH 交付文件定位 | [dsh-file-locator-v0.5.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-file-locator-v0.5.2.zip) | 0.5.2 | 列出每轮交付/改动的文件，支持复制路径、文件夹中显示、压缩/解压等 |
-| 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.0.zip) | 1.0.0 | 让千问办公接入记忆库 |
-| WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.1.zip) | 1.0.1 | WorkBuddy 侧插件 |
+| 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.1.zip) | 1.0.1 | 让千问办公接入记忆库 |
+| WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.2.zip) | 1.0.2 | WorkBuddy 侧插件 |
 | **桥接模型徽标（DSH 插件）** | [dsh-qwen-model-badge-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-qwen-model-badge-v1.0.0.zip) | 1.0.0 | 右下角显示当前桥接模型与在线/离线 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.20.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.20.zip) | 1.0.20 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.56.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.56.zip) | 1.1.56 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.21.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.21.zip) | 1.0.21 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.57.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.57.zip) | 1.1.57 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.4.zip) | 1.0.4 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -60,6 +60,7 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 ### 本次更新（2026-12-24）
 
+- **动态端口修复：记忆库离线（2026-12-26）**：根因是本机 `127.0.0.1:8765` 被百度输入法 `baidupinyin.exe` 独占监听（`WinError 10013`，任何进程都抢不回），`memory_service.py serve` 把绑定失败当成「已有实例在跑」直接 return，看门狗于是每分钟空拉一次、从未真正起来。修复：①`memory_service.py 1.3.6` 绑定 8765 失败时自动顺延找空闲端口（实测 8767），用 Windows 命名互斥量保证单实例，把真实端口写入 `data/service.endpoint.json` 和 `%LOCALAPPDATA%\UnifiedMemory\service.endpoint.json`（原子替换、退出时只清自己的记录），并把实际端口的同源 Origin 加入白名单；②全链路改为读发现文件（`UNIFIED_MEMORY_URL` 仍最优先）：看门狗 `ensure_memory_service.py`（顺带把服务 stdout/stderr 落到 `data/service.out.log`）、`memory_pause.py`、`mcp_server.py`、`memory_watchdog.py`、`distill_history.py`、控制台 `dashboard.html`（同源）；③QQ 插件 1.2.1、DSH 插件 `dsh-memory 1.0.1` / `dsh-memory-native 1.0.10`、千问插件 `qwenwork-memory-plugin 1.0.1`（含 `memory-snapshot.mjs`）、WorkBuddy 插件 `workbuddy-memory-native 1.0.2`、`qw-bridge 1.0.9` 的 `agent-bridge.mjs` 全部按发现文件解析地址；④套件 1.1.56 / 补丁 1.1.57 / QQ 单插件包 1.0.21。实测：服务自动落到 8767，`/health ok:true`、`active_memories 3904`、`/v1/search` 0.15s 返回；第二个实例 1 秒内因互斥量退出；QQ 插件经动态端口成功写入 4 条记忆；看门狗健康时不再拉起。
 - **桥接模型徽标 DSH 插件 1.0.0（2026-12-26）**：在 DSH 对话右下角增加胶囊徽标，直接显示当前会话选中的桥接模型（如 `deepseek-flash`、`qwen4-max`、`deepseek-v4-flash`）。Host 半只注册只读本机路由 `GET /qwen-model-badge/status?provider=...`，探测 18667（千问办公桥）、18668（千问 Agent 桥）、18666（WorkBuddy 桥）的健康状态；Client 半注册到会话槽 `conversation.input.overlay`，经宿主文档 Portal 固定显示：在线=薄荷绿圆点+模型 id，桥不可用=错误色「离线」，首次探测=「检测中…」，点击徽标立即重测，每 8 秒轮询；读取 DSH 内置 `modelSelection` 投影，不重复折叠日志、不读取令牌；只对三个桥接 provider 显示，官方直连/网页版不显示。位置留出右下角鲸鱼余额挂件，含中英 locale、详情文档与原创图标。已用 install_bundle 装入本机 profile 并实测状态路由。
 - **千问办公桥 1.0.7（2026-12-25，合并外部 12-25 更新包）**：新增 `mint-token.mjs`——用业务 token 调接口直接换模型 token，不依赖界面；`token-keeper` 续期首选 API 直换、失败回退界面续期，token 缺失主动换取、过期兜底重试 90s→60s、业务 token 健康度告警（<2 天提醒，<1 天按小时显示），并加 pid 锁单实例（本机原有 4 个 keeper 同时跑）；`qw-guard` 新增千问 9230 巡检、同组件 40 秒启动冷却、整轮 4 分钟硬上限、`guard-state.json`、异常不崩；守护 / 开机自启 / 记忆快照改用 `conhost.exe --headless node.exe ...` 无窗口启动；`bridge.mjs` / `extract-biz-token.mjs` / `memory-snapshot.mjs` 改用 `fileURLToPath`。保留本机更新的 `agent-bridge`（思考强度 `thinking_level` + 增量事件游标 + 流式思考回传）、`vision` 默认 `deepseek-flash`、便携安装脚本（只把开机自启段换成 conhost）。
 - **全量一键包 1.3.35（本次，2026-12-24）**：跟随套件 1.1.55（QQ 记忆插件 1.2.0 图片/表情包理解）重拼；八个成员取当前仓库版本：套件 1.1.55、DSH 插件 1.1.9、千问办公桥 1.0.6、WorkBuddy 桥 1.0.0、网页版 AI 对话桥 1.0.1、千问办公记忆插件 1.0.0、WorkBuddy 记忆插件 1.0.1、开机自启 1.0.4。闸门 135 个受管文件与源码一致。另：仓库里混入的 qq-memory-kit 压缩包是套件 1.1.55 的旧残余（少 5 个文件、版本号却自称 1.1.55），已移出发布目录。
