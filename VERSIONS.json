@@ -294,15 +294,15 @@
       "size": 12099
     },
     "dsh-quota-router": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "displayName": "额度路由（DSH 插件：新会话按剩余额度自动选模型）",
       "description": "开新对话时读取千问办公、WorkBuddy 国内版、WorkBuddy AI 国际版三个桥账户的剩余额度，自动把新会话的模型设成剩余最少的那一家（优先用完容易用完的）。提供 quota_router_status / quota_router_selftest 工具。",
-      "archive": "dsh-quota-router-v1.0.0.zip",
+      "archive": "dsh-quota-router-v1.1.0.zip",
       "entry": "DSH 插件页从本地安装指向 D:\\DeepSeekWork\\dsh-quota-router，或 plugin_manager install_bundle",
       "appliesTo": "DSH desktop >= 0.3.0-rc.5",
-      "changelog": "1.0.0（2026-12-26）：首个版本。Host 插件监听 agent/created（source=startup 且会话自身事件无 user/assistant 消息=新空白会话），并行查询三个桥账户剩余额度：千问办公 account-context quota.remaining（积分）、WorkBuddy 国内/国际 billing/meter/get-user-resource-summary TotalCredits（credits）；按剩余数值升序取最小且 >0 者，映射到该账户的 DeepSeek Flash 路由（qwenwork/deepseek-flash high、workbuddy/deepseek-v4.1-flash high、workbuddy-ai/deepseek-v4.1-flash），先经 llm.resolveCallConfig 验证再 agent.model.select 写入会话级 model/selection（不改全局默认、不动旧会话）；额度缓存 60 秒存 state.json；全不可用或全为 0 时保持默认。实测：安装后 row active，quota_router_status 读得千问 247.7 / WB AI 375 / WB 国内 1673；quota_router_selftest 新建真实空白会话被自动设成 qwenwork/deepseek-flash（high），全局默认仍 workbuddy/deepseek-v4-flash。",
-      "sha256": "D27525CAD76182ABAD540AE2387429889ABCEFAB1C1B553B939FA1709C583B38",
-      "size": 10216
+      "changelog": "1.1.0（2026-12-26，按用户纠正）：WorkBuddy 有每日使用限额（额度按天更新、不用作废），优先级高于按月刷新的千问办公。排序改为两层：先按额度重置周期 tier（daily: workbuddy 国内版 + workbuddy-ai 国际版；monthly: qwenwork 千问办公），同层内再按剩余额度升序取最少且 >0。实测千问 232 积分（monthly）< workbuddy-ai 375 credits（daily）< workbuddy 国内 1673 credits（daily）→ 现在自动选 workbuddy-ai/deepseek-v4.1-flash，千问降为后备；真实空白会话自检通过；旧 state.json（无 tier）缓存会被丢弃重查。 | 1.0.0（2026-12-26）：首个版本。Host 插件监听 agent/created（source=startup 且会话自身事件无 user/assistant 消息=新空白会话），并行查询三个桥账户剩余额度：千问办公 account-context quota.remaining（积分）、WorkBuddy 国内/国际 billing/meter/get-user-resource-summary TotalCredits（credits）；按剩余数值升序取最小且 >0 者，映射到该账户的 DeepSeek Flash 路由（qwenwork/deepseek-flash high、workbuddy/deepseek-v4.1-flash high、workbuddy-ai/deepseek-v4.1-flash），先经 llm.resolveCallConfig 验证再 agent.model.select 写入会话级 model/selection（不改全局默认、不动旧会话）；额度缓存 60 秒存 state.json；全不可用或全为 0 时保持默认。实测：安装后 row active，quota_router_status 读得千问 247.7 / WB AI 375 / WB 国内 1673；quota_router_selftest 新建真实空白会话被自动设成 qwenwork/deepseek-flash（high），全局默认仍 workbuddy/deepseek-v4-flash。",
+      "sha256": "D2134E243B00343419E72AB4B88F85C430F7AF8BFE4C7825A0A230FC0C0A0F7B",
+      "size": 11531
     }
   }
 }
