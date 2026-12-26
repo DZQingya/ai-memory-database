@@ -292,6 +292,17 @@
       "changelog": "1.0.0（2026-12-26）：首个版本。bridge.mjs 监听 127.0.0.1:18669，转发到 https://www.workbuddy.ai/v2/chat/completions，透传捕获的登录态与 42 个客户端身份头；自动补 system（上游 11128 first message is not system prompt）、developer→system、工具 schema 修补、图片挪到最后一条 user；guard.py 由计划任务 WorkBuddy AI Bridge Guard（pythonw，登录时 + 每 2 分钟）探活并隐藏拉起；provider-workbuddy-ai.yml 写入 DSH profile 的 llm-pi-ai.config.providers.workbuddy-ai（14 个国际版模型，baseURL http://127.0.0.1:18669/v1）。实测 deepseek-v4.1-flash 约 0.9s 返回正常，无 system 请求自动补 system 后成功；桥接账号插件显示已同步。包内不含任何 token/账号快照/日志。",
       "sha256": "2EF48EA8CD5A307CABCB779D28DF95CAA1A81F44310B529CB678BE23B2E4C334",
       "size": 12099
+    },
+    "dsh-quota-router": {
+      "version": "1.0.0",
+      "displayName": "额度路由（DSH 插件：新会话按剩余额度自动选模型）",
+      "description": "开新对话时读取千问办公、WorkBuddy 国内版、WorkBuddy AI 国际版三个桥账户的剩余额度，自动把新会话的模型设成剩余最少的那一家（优先用完容易用完的）。提供 quota_router_status / quota_router_selftest 工具。",
+      "archive": "dsh-quota-router-v1.0.0.zip",
+      "entry": "DSH 插件页从本地安装指向 D:\\DeepSeekWork\\dsh-quota-router，或 plugin_manager install_bundle",
+      "appliesTo": "DSH desktop >= 0.3.0-rc.5",
+      "changelog": "1.0.0（2026-12-26）：首个版本。Host 插件监听 agent/created（source=startup 且会话自身事件无 user/assistant 消息=新空白会话），并行查询三个桥账户剩余额度：千问办公 account-context quota.remaining（积分）、WorkBuddy 国内/国际 billing/meter/get-user-resource-summary TotalCredits（credits）；按剩余数值升序取最小且 >0 者，映射到该账户的 DeepSeek Flash 路由（qwenwork/deepseek-flash high、workbuddy/deepseek-v4.1-flash high、workbuddy-ai/deepseek-v4.1-flash），先经 llm.resolveCallConfig 验证再 agent.model.select 写入会话级 model/selection（不改全局默认、不动旧会话）；额度缓存 60 秒存 state.json；全不可用或全为 0 时保持默认。实测：安装后 row active，quota_router_status 读得千问 247.7 / WB AI 375 / WB 国内 1673；quota_router_selftest 新建真实空白会话被自动设成 qwenwork/deepseek-flash（high），全局默认仍 workbuddy/deepseek-v4-flash。",
+      "sha256": "D27525CAD76182ABAD540AE2387429889ABCEFAB1C1B553B939FA1709C583B38",
+      "size": 10216
     }
   }
 }
