@@ -272,15 +272,26 @@
       "size": 9674
     },
     "dsh-wb-account": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "displayName": "桥接账号（DSH 插件）",
       "description": "DSH 会话输入框下方显示当前模型所属桥接的账号状态（客户端账号 vs 桥 token 是否一致），支持切换查看 WorkBuddy 国内版/国际版、千问办公、千问 Agent 四个桥，可刷新并验证可用性（真实调一次模型）；只读，不修改任何凭证。",
-      "archive": "dsh-wb-account-v1.0.1.zip",
+      "archive": "dsh-wb-account-v1.0.2.zip",
       "entry": "DSH 插件页添加本地插件目录，或 plugin_manager install_bundle 指向解压出的 dsh-wb-account 目录",
       "appliesTo": "DSH desktop >= 0.3.0-rc.5",
-      "changelog": "1.0.1（2026-12-26，本机适配）：以用户提供的「桥接账号插件-v1.0.0.zip」为底，功能原样（Host 注册 /wb-account/status、/wb-account/verify 两个只读路由与 bridge_account_status / bridge_account_verify 两个工具；Client 注册 conversation.composer.dock 槽 id=wb-account、order=30 的状态条）；只改凭证路径解析为「环境变量 > 原版默认路径 > 本机实际路径」：WorkBuddy 国内版 token.json 额外认 D:\\DeepSeekWork\\wb-bridge\\token.json（DSH_WB_TOKEN_FILE 可覆盖），千问桥目录额外认 D:\\DeepSeekWork\\qw-bridge（QW_BRIDGE_DIR 可覆盖）；补 locale meta 标题/描述；使用说明追加本机适配一节。实测：workbuddy / qwenwork / qwen-agent 均 in-sync，workbuddy-ai 因 18669 未运行显示 no-token；验证 qwenwork/deepseek-flash 与 workbuddy/deepseek-v4-flash 均返回「可用」。",
-      "sha256": "BD5FDA4116DAD643EE1DB0BD3772A75F4A484F109A4E36888DBC8AD03CEB04ED",
-      "size": 12167
+      "changelog": "1.0.2（2026-12-26）：国际版桥 token.json 也认 D:\\DeepSeekWork\\wb-ai-bridge\\token.json（DSH_WBA_TOKEN_FILE 可覆盖）；其余同 1.0.1。 | 1.0.1（2026-12-26，本机适配）：以用户提供的「桥接账号插件-v1.0.0.zip」为底，功能原样（Host 注册 /wb-account/status、/wb-account/verify 两个只读路由与 bridge_account_status / bridge_account_verify 两个工具；Client 注册 conversation.composer.dock 槽 id=wb-account、order=30 的状态条）；只改凭证路径解析为「环境变量 > 原版默认路径 > 本机实际路径」：WorkBuddy 国内版 token.json 额外认 D:\\DeepSeekWork\\wb-bridge\\token.json（DSH_WB_TOKEN_FILE 可覆盖），千问桥目录额外认 D:\\DeepSeekWork\\qw-bridge（QW_BRIDGE_DIR 可覆盖）；补 locale meta 标题/描述；使用说明追加本机适配一节。实测：workbuddy / qwenwork / qwen-agent 均 in-sync，workbuddy-ai 因 18669 未运行显示 no-token；验证 qwenwork/deepseek-flash 与 workbuddy/deepseek-v4-flash 均返回「可用」。",
+      "sha256": "14C78133045C807AE1DEF440AC23F62D3BBE1DCA67166AA51F3AA363A12651C9",
+      "size": 12311
+    },
+    "workbuddy-ai-bridge": {
+      "version": "1.0.0",
+      "displayName": "WorkBuddy AI 国际版桥",
+      "description": "让 DSH 和中转站通过本地 18669 使用 WorkBuddy AI 国际版（www.workbuddy.ai）的模型额度。OpenAI 兼容；登录态由国际版客户端真实请求捕获；pythonw 看门狗无窗口守护。",
+      "archive": "workbuddy-ai-bridge-v1.0.0.zip",
+      "entry": "解压到 D:\\DeepSeekWork\\wb-ai-bridge；node bridge.mjs（或由 guard.py 拉起）；provider 片段见包内 provider-workbuddy-ai.yml",
+      "appliesTo": "Node.js 18+；WorkBuddy AI 国际版 5.13.4；DSH desktop >= 0.3.0-rc.5",
+      "changelog": "1.0.0（2026-12-26）：首个版本。bridge.mjs 监听 127.0.0.1:18669，转发到 https://www.workbuddy.ai/v2/chat/completions，透传捕获的登录态与 42 个客户端身份头；自动补 system（上游 11128 first message is not system prompt）、developer→system、工具 schema 修补、图片挪到最后一条 user；guard.py 由计划任务 WorkBuddy AI Bridge Guard（pythonw，登录时 + 每 2 分钟）探活并隐藏拉起；provider-workbuddy-ai.yml 写入 DSH profile 的 llm-pi-ai.config.providers.workbuddy-ai（14 个国际版模型，baseURL http://127.0.0.1:18669/v1）。实测 deepseek-v4.1-flash 约 0.9s 返回正常，无 system 请求自动补 system 后成功；桥接账号插件显示已同步。包内不含任何 token/账号快照/日志。",
+      "sha256": "2EF48EA8CD5A307CABCB779D28DF95CAA1A81F44310B529CB678BE23B2E4C334",
+      "size": 12099
     }
   }
 }
