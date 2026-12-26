@@ -245,12 +245,12 @@
       "appliesTo": "Chrome >= 116 / Edge 同内核版本"
     },
     "memory-desktop": {
-      "version": "0.5.17",
-      "archive": "memory-desktop-setup-0.5.17.exe",
+      "version": "0.5.18",
+      "archive": "memory-desktop-setup-0.5.18.exe",
       "sha256": "F0DC2E273E901C406C4F693E5606CB8B3BBACC2D3A1E7BBFC27AF81B8BDFE189",
       "size": 1259476,
       "optional": true,
-      "changelog": "0.5.17（2026-12-23）：恢复 3D 全息脑图（0.5.16 把页面换成 dashboard.html 时弄丢了）；保留管理页总结中转站面板；图谱标签回到 HOLO-BRAIN 3D 脑区视图。"
+      "changelog": "0.5.18（2026-12-26）：动态端口适配——内嵌前端 API 不再写死 8765：浏览器访问用同源，Tauri 桌面端探测 8765–8790/18765/28765 的 /health（认 active_memories 字段）自动锁定记忆服务真实端口；CSP connect-src 放宽为 http://127.0.0.1:* / localhost:*；服务未运行时仍显示离线并保留重试。 | 0.5.17（2026-12-23）：恢复 3D 全息脑图（0.5.16 把页面换成 dashboard.html 时弄丢了）；保留管理页总结中转站面板；图谱标签回到 HOLO-BRAIN 3D 脑区视图。"
     },
     "memory-bridge-relay": {
       "version": "1.0.4",
