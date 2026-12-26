@@ -16,7 +16,7 @@
 
 | 装什么 | 直链 | 版本 | 大小 |
 |---|---|---|---|
-| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.56.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.56.zip) | 1.1.56 | 5.03 MB |
+| **记忆库（底座，必装）** | [ai-memory-suite-v1.1.57.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-v1.1.57.zip) | 1.1.57 | 5.03 MB |
 | **DSH 插件** | [dsh-agent-plugins-v1.1.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-agent-plugins-v1.1.9.zip) | 1.1.9 | 271 KB |
 | **千问办公桥** | [qw-bridge-v1.0.9.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qw-bridge-v1.0.9.zip) | 1.0.9 | 104 KB |
 
@@ -30,8 +30,8 @@
 | 千问办公记忆插件 | [qwenwork-memory-plugin-v1.0.1.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qwenwork-memory-plugin-v1.0.1.zip) | 1.0.1 | 让千问办公接入记忆库 |
 | WorkBuddy 记忆插件 | [workbuddy-memory-native-v1.0.2.zip](https://github.com/DZQingya/ai-memory-database/raw/main/workbuddy-memory-native-v1.0.2.zip) | 1.0.2 | WorkBuddy 侧插件 |
 | **桥接模型徽标（DSH 插件）** | [dsh-qwen-model-badge-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/dsh-qwen-model-badge-v1.0.0.zip) | 1.0.0 | 右下角显示当前桥接模型与在线/离线 |
-| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.21.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.21.zip) | 1.0.21 | 只更新 QQ 插件 |
-| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.57.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.57.zip) | 1.1.57 | 已装离线版打补丁，可回滚 |
+| QQ 插件最小补丁 | [astrbot-plugin-qq-memory-v1.0.22.zip](https://github.com/DZQingya/ai-memory-database/raw/main/astrbot-plugin-qq-memory-v1.0.22.zip) | 1.0.22 | 只更新 QQ 插件 |
+| 记忆库更新补丁 | [ai-memory-suite-patch-v1.1.58.zip](https://github.com/DZQingya/ai-memory-database/raw/main/ai-memory-suite-patch-v1.1.58.zip) | 1.1.58 | 已装离线版打补丁，可回滚 |
 | 开机自启 | [qq-memory-autostart-v1.0.4.zip](https://github.com/DZQingya/ai-memory-database/raw/main/qq-memory-autostart-v1.0.4.zip) | 1.0.4 | 加开机自启 + 掉线自动拉起 + 收窗口 |
 | 7-Zip 安装器 | [7zip-kit-v1.0.0.zip](https://github.com/DZQingya/ai-memory-database/raw/main/7zip-kit-v1.0.0.zip) | 1.0.0 | 解压大包用 |
 
@@ -55,11 +55,12 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 
 先装下面的套件（服务端），再按需装桌面端看记忆：
 
-- [memory-desktop-setup-0.5.18.exe](memory-desktop-setup-0.5.18.exe) —— 2026-12-26 动态端口适配：内嵌前端不再写死 8765（浏览器同源，桌面端探测 8765–8790 区间自动锁定真实端口，记忆服务 8765 被占用时仍能在线）。以下 0.5.15 起的特性保留：：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
+- [memory-desktop-setup-0.5.19.exe](memory-desktop-setup-0.5.19.exe) —— 2026-12-26 管理页显示总结来源池；以下 0.5.18 动态端口适配：内嵌前端不再写死 8765（浏览器同源，桌面端探测 8765–8790 区间自动锁定真实端口，记忆服务 8765 被占用时仍能在线）。以下 0.5.15 起的特性保留：：侧栏/目标卡把 REMOTE 标为「丘脑·中继 / 关联枢纽」，LTM 是 durability 达标的大脑皮层；全量显示、贴脸缩放、关联聚焦、类型色内核全部保留。
   装了它才会有人点按钮，`confirm` / `dismiss` 指标才开始有数。
 
 ### 本次更新（2026-12-24）
 
+- **总结来源自动切换：中转站 1.0.5 / QQ 插件 1.2.2 / 套件 1.1.57 / 补丁 1.1.58 / 桌面端 0.5.19（2026-12-26）**：按用户要求「总结模型自动切换桥接模型，每个来源都用 DS Flash」——中转站 18700 不再只转发单一千问桥，而是持有 **DS Flash 来源池**：①千问办公桥 `18667 / deepseek-flash`（主）→ ②WorkBuddy 桥 `18666 / deepseek-v4.1-flash` → ③WorkBuddy 桥 `18666 / deepseek-v4-flash`；每次请求先探活各来源，上次成功的来源优先（粘性），网络错误/非 200/空回复自动换下一个来源，全部失败才 502 并附每个来源的失败原因；WorkBuddy 即使 `stream:false` 也回 SSE，中转站对非流式请求自动拼回普通 `chat.completion` JSON；流式请求在建立连接前做故障切换、建立后原样透传；只切来源、不换模型家族（始终 DeepSeek Flash 系列）。`/status`、`/health`、`/v1/models`、`/test`、中转站状态页、记忆库控制台与桌面端管理页「总结中转站」面板都显示来源池（各来源可达性、优先来源、最近请求的来源/模型）；环境变量 `RELAY_WORKBUDDY_DISABLE=1` / `RELAY_WORKBUDDY_MODELS` / `RELAY_POOL` 可调。QQ 插件把实际作答的 `model` / `relay_source` 记入 `/state`（`actual_model`、`actual_source`、`relay_switches`，`model` 显示为 `deepseek-flash @ qwenwork` 这种形态）。实测：主用 7095ms 成功、`deepseek-flash @ qwenwork`；把千问桥地址指到不可达端口后 2.2s 自动切到 `workbuddy/deepseek-v4.1-flash` 返回 200；再让一个来源模型名无效则切到 `deepseek-v4-flash`；全部来源不可用时返回 502。
 - **桌面端 0.5.18（2026-12-26）**：配合动态端口——`memory-desktop` 内嵌页面 `dist/index.html` 的 API 不再写死 `127.0.0.1:8765`：浏览器打开用同源地址；Tauri 桌面端启动时探测 8765–8790 / 18765 / 28765 的 `/health`（认 `active_memories` 字段）自动锁定记忆服务真实端口；`tauri.conf.json` 的 CSP `connect-src` 放宽为 `http://127.0.0.1:* http://localhost:*`；服务真的未运行时仍显示红色离线并可点右上角重试。`D:\MemoryDesktop\memory-desktop.exe` 已就地换成新版本（旧进程仍是旧代码，关闭重开桌面端即生效）。
 - **动态端口修复：记忆库离线（2026-12-26）**：根因是本机 `127.0.0.1:8765` 被百度输入法 `baidupinyin.exe` 独占监听（`WinError 10013`，任何进程都抢不回），`memory_service.py serve` 把绑定失败当成「已有实例在跑」直接 return，看门狗于是每分钟空拉一次、从未真正起来。修复：①`memory_service.py 1.3.6` 绑定 8765 失败时自动顺延找空闲端口（实测 8767），用 Windows 命名互斥量保证单实例，把真实端口写入 `data/service.endpoint.json` 和 `%LOCALAPPDATA%\UnifiedMemory\service.endpoint.json`（原子替换、退出时只清自己的记录），并把实际端口的同源 Origin 加入白名单；②全链路改为读发现文件（`UNIFIED_MEMORY_URL` 仍最优先）：看门狗 `ensure_memory_service.py`（顺带把服务 stdout/stderr 落到 `data/service.out.log`）、`memory_pause.py`、`mcp_server.py`、`memory_watchdog.py`、`distill_history.py`、控制台 `dashboard.html`（同源）；③QQ 插件 1.2.1、DSH 插件 `dsh-memory 1.0.1` / `dsh-memory-native 1.0.10`、千问插件 `qwenwork-memory-plugin 1.0.1`（含 `memory-snapshot.mjs`）、WorkBuddy 插件 `workbuddy-memory-native 1.0.2`、`qw-bridge 1.0.9` 的 `agent-bridge.mjs` 全部按发现文件解析地址；④套件 1.1.56 / 补丁 1.1.57 / QQ 单插件包 1.0.21。实测：服务自动落到 8767，`/health ok:true`、`active_memories 3904`、`/v1/search` 0.15s 返回；第二个实例 1 秒内因互斥量退出；QQ 插件经动态端口成功写入 4 条记忆；看门狗健康时不再拉起。
 - **桥接模型徽标 DSH 插件 1.0.0（2026-12-26）**：在 DSH 对话右下角增加胶囊徽标，直接显示当前会话选中的桥接模型（如 `deepseek-flash`、`qwen4-max`、`deepseek-v4-flash`）。Host 半只注册只读本机路由 `GET /qwen-model-badge/status?provider=...`，探测 18667（千问办公桥）、18668（千问 Agent 桥）、18666（WorkBuddy 桥）的健康状态；Client 半注册到会话槽 `conversation.input.overlay`，经宿主文档 Portal 固定显示：在线=薄荷绿圆点+模型 id，桥不可用=错误色「离线」，首次探测=「检测中…」，点击徽标立即重测，每 8 秒轮询；读取 DSH 内置 `modelSelection` 投影，不重复折叠日志、不读取令牌；只对三个桥接 provider 显示，官方直连/网页版不显示。位置留出右下角鲸鱼余额挂件，含中英 locale、详情文档与原创图标。已用 install_bundle 装入本机 profile 并实测状态路由。
@@ -71,9 +72,9 @@ python tools/activation_report.py --hours 24 --since 2026-12-17T15:55:00+08:00
 - **套件 1.1.54 / 补丁 1.1.55 / 中转站 1.0.4（本次，2026-12-24）**：中转站看门狗全面换 pythonw（无 VBS）：计划任务 `MemoryRelayWatch` 每分钟 + 登录时由 `pythonw.exe` 直接运行 `watchdog.py`（窗口子系统程序，不产生控制台窗口），relay 由 watchdog 用 `CREATE_NO_WINDOW` 启动；彻底移除 wscript/VBS/.cmd 入口。修复了 12-23 夜里 DSH 重启把中转站和 Node 看门狗进程一起带走的问题——现在计划任务独立于 DSH 进程树。实测杀 relay 后 2 秒恢复，pythonw/node 可见窗口数 0。桌面端快捷方式也改为 `pythonw launch_memory_desktop.py`。
 - **套件 1.1.53 / 补丁 1.1.54 / 桌面端 0.5.17（上一版，2026-12-23）**：恢复 3D 全息脑图——0.5.16 把桌面端页面换成 dashboard.html 时把 `renderBrain` / `brain-canvas` / HOLO-BRAIN 3D 视图弄丢了；现在桌面端与网页控制台用同一份含 3D 脑图的页面（图谱 tab = HOLO-BRAIN 3D 脑区视图，2D 关系图退到 graph2d），管理页的总结中转站面板保留。
 - **套件 1.1.52 / 补丁 1.1.53 / 中转站 1.0.3（上一版，2026-12-23）**：修「闪黑窗抢焦点」——删除每分钟执行 `.cmd` 的计划任务（每跑一次会拉起 cmd 控制台窗口）；看门狗改为 Node 脚本 `watchdog.mjs`，由 `watchdog-start.vbs` 通过 wscript 窗口样式 0 启动（全程无控制台窗口）；安装/更新脚本改为注册 `QQMemoryRelayWatch.vbs`（wscript 调 watchdog-start.vbs）。中转站包内移除 `watchdog.ps1`、`start-relay-hidden.cmd`。
-- **套件 1.1.51 / 补丁 1.1.52 / 中转站 1.0.2（上一版，2026-12-23）**：中转站并入套件与补丁——套件 `relay/`、补丁 `files/kit/relay/`，安装/更新时自动复制到 `<安装目录>\relay` 与 `QQMemory\relay`，并注册看门狗开机自启 `QQMemoryRelayWatch.vbs`、立即拉起；启动脚本改成相对路径（任意目录可跑，端口/上游可用 RELAY_PORT / RELAY_UPSTREAM 覆盖），实测临时目录 + 18799 端口启动并转发成功。单独的中转站包仍保留（`memory-bridge-relay-v1.0.4.zip`）。
+- **套件 1.1.51 / 补丁 1.1.52 / 中转站 1.0.2（上一版，2026-12-23）**：中转站并入套件与补丁——套件 `relay/`、补丁 `files/kit/relay/`，安装/更新时自动复制到 `<安装目录>\relay` 与 `QQMemory\relay`，并注册看门狗开机自启 `QQMemoryRelayWatch.vbs`、立即拉起；启动脚本改成相对路径（任意目录可跑，端口/上游可用 RELAY_PORT / RELAY_UPSTREAM 覆盖），实测临时目录 + 18799 端口启动并转发成功。单独的中转站包仍保留（`memory-bridge-relay-v1.0.5.zip`）。
 - **套件 1.1.50 / 补丁 1.1.51 / 插件 1.1.6 / 中转站 1.0.1（上一版，2026-12-23）**：记忆库客户端管理页新增「总结中转站」面板——显示中转站/上游是否正常、token 是否有效、累计请求、成功失败、平均耗时、最近请求和最近 5 条转发记录，带「测试中转站」按钮（走完整链路），5 秒自动刷新；中转站新增 /status、/logs、/test，统计与首页状态页；插件 1.1.6 修复总结连续失败 3 次会清空待处理消息丢消息的问题（改为保留消息、30 秒→300 秒退避重试）；中转站加了看门狗（15 秒探活、掉了自动拉起）与计划任务。
-- **套件 1.1.49 / 补丁 1.1.50 / 插件 1.1.5（上一版，2026-12-23）**：总结改为走本地中转站（18700 → 千问桥 18667），桥和记忆库都不改。插件新增 `model.provider=relay`、`relay_base_url`、`relay_model`；中转站带 `/health` 自检、`/` 页面和 OpenAI 兼容 `/v1/chat/completions`，`memory-bridge-relay-v1.0.4.zip` 单独发布。实测 14 条消息经中转站总结出 4 条记忆，桥返回 200。
+- **套件 1.1.49 / 补丁 1.1.50 / 插件 1.1.5（上一版，2026-12-23）**：总结改为走本地中转站（18700 → 千问桥 18667），桥和记忆库都不改。插件新增 `model.provider=relay`、`relay_base_url`、`relay_model`；中转站带 `/health` 自检、`/` 页面和 OpenAI 兼容 `/v1/chat/completions`，`memory-bridge-relay-v1.0.5.zip` 单独发布。实测 14 条消息经中转站总结出 4 条记忆，桥返回 200。
 - **套件 1.1.48 / 补丁 1.1.49 / 插件 1.1.4（上一版，2026-12-22）**：QQ 人称归属修复——私聊里本人发言不再把用户昵称写成好友会话名（羊驼/浅笑心柔）；补拉历史自动补 self_id；按 transcript 发言人建立「昵称→昵称(QQ)」名册，正文和主语里的裸昵称/本人昵称统一改写为规范 QQ 称谓；提示词要求必须写全称，并说明不带人称的句子按行首发言人归属；状态接口在 AstrBot provider 模式下显示真实模型 `deepseek-flash`。存量：修复 394 条（项目归属 347、标签 388、正文 241、6 条按原文改正），备份 `namefix...`。
 - **套件 1.1.47 / 补丁 1.1.48 / 插件 1.1.3（上一版，2026-12-22）**：质量闸门不再丢弃——证据/主体核对不通过、写库失败或模型输出无法解析时，把原文+证据+整批 transcript 写入 `data/quarantine.jsonl` 待复核（`GET http://127.0.0.1:8766/quarantine?limit=50`），不丢数据；证据匹配支持同一发言人多条消息拼成的证据（按小段匹配到同一发言人）；模型写错 subject 但原文说话人可对齐时自动纠正；支持 AstrBot API provider（走 DeepSeek API，跳过本地显存门槛）。
 - **套件 1.1.46 / 补丁 1.1.47 / memory_service 1.3.5（上一版，2026-12-21）**：复核第二轮阻断——subject 为空但正文含「昵称(QQ)」时，按正文主体校验 evidence 说话人（原来 subject 空就不绑定，错证据能进）。旧合并条 76c8e095 软删。
