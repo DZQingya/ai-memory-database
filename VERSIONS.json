@@ -256,9 +256,9 @@
       "version": "1.0.5",
       "archive": "memory-bridge-relay-v1.0.5.zip",
       "displayName": "记忆总结中转站",
-      "changelog": "1.0.5（2026-12-26）：DS Flash 来源池自动切换——qwenwork/deepseek-flash → workbuddy/deepseek-v4.1-flash → workbuddy/deepseek-v4-flash；每次请求探活各来源、上次成功来源优先（粘性），网络错误/非200/空回复自动换下一个来源，全失败返回 502 带每个来源的失败原因；WorkBuddy 即使 stream:false 也回 SSE，非流式请求自动拼回 chat.completion JSON；流式请求在建立连接前做故障切换；/status、/health、/v1/models、/test 与状态页显示来源池、当前来源、最近使用的来源/模型；环境变量 RELAY_WORKBUDDY_DISABLE / RELAY_WORKBUDDY_MODELS / RELAY_POOL 可调。 | 1.0.4：看门狗改 pythonw（watchdog.py，单实例，CREATE_NO_WINDOW 启动 relay）；去掉 watchdog.mjs / watchdog-start.vbs。",
-      "sha256": "6A082227833F0F5599E6AF7F62501071C0717A79AEA2135C33BBADDED79546F8",
-      "size": 14790
+      "changelog": "1.0.5（2026-12-26）：DS Flash 来源池自动切换——qwenwork/deepseek-flash → workbuddy/deepseek-v4.1-flash → workbuddy/deepseek-v4-flash；每次请求探活各来源：主来源（千问办公桥 deepseek-flash）健康时优先用主来源，主来源不可用才用上次成功的备用来源（粘性），网络错误/非200/空回复自动换下一个来源，全失败返回 502 带每个来源的失败原因；WorkBuddy 即使 stream:false 也回 SSE，非流式请求自动拼回 chat.completion JSON；流式请求在建立连接前做故障切换；/status、/health、/v1/models、/test 与状态页显示来源池、当前来源、最近使用的来源/模型；环境变量 RELAY_WORKBUDDY_DISABLE / RELAY_WORKBUDDY_MODELS / RELAY_POOL 可调。 | 1.0.4：看门狗改 pythonw（watchdog.py，单实例，CREATE_NO_WINDOW 启动 relay）；去掉 watchdog.mjs / watchdog-start.vbs。",
+      "sha256": "749273C2EC8A1EFCD253260F3E829C8F23279B6D02A842716ED60CDBBE61FB78",
+      "size": 14927
     },
     "dsh-qwen-model-badge": {
       "version": "1.0.0",
